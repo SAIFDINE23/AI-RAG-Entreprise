@@ -124,6 +124,7 @@ def test_la_reponse_cite_le_fichier_et_la_page(client, monkeypatch):
 @pytest.mark.parametrize("raw, expected", [
     ("a [S2] b [S1] c [S2]", "a [1] b [2] c [1]"),
     ("a [S2, S1]", "a [1][2]"),
+    ("a (S2) b (S9)", "a [1] b (S9)"),
     ("a 【S2†L3-L5】", "a [1]"),
     ("article [3] inchangé [S2]", "article [3] inchangé [1]"),
 ])

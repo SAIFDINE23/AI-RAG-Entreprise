@@ -67,6 +67,8 @@ def format_context(docs):
 
 
 # Accepte aussi les variantes que produisent certains modèles : 【S1】, [S1, S2], 【S1†L3-L5】.
+# Le modèle écrit parfois le repère entre parenthèses : (S1).
+PAREN_CITATION = re.compile(r"\(\s*(S\d+(?:\s*[,;]\s*S\d+)*)\s*\)")
 CITATION = re.compile(r"[\[【]\s*(S\d+(?:\s*[,;]\s*S\d+)*)[^\[\]【】]*[\]】]")
 
 
@@ -76,12 +78,16 @@ def resolve_citations(answer, sources):
 
     def replace(match):
         refs = []
-        for label in re.findall(r"S\d+", match.group(1)):
+        for label in re.findall(r"S\d+", match.group(1) or match.group(2)):
             if label in sources:
                 refs.append(f"[{numbers.setdefault(label, len(numbers) + 1)}]")
+        # Un « (S9) » inconnu peut venir du document lui-même : on le laisse.
+        if not refs and match.group(0).startswith("("):
+            return match.group(0)
         return "".join(refs)
 
-    text = CITATION.sub(replace, answer)
+    either = re.compile(f"{CITATION.pattern}|{PAREN_CITATION.pattern}")
+    text = either.sub(replace, answer)
     return text, [{"ref": n, **sources[label]} for label, n in numbers.items()]
 
 
