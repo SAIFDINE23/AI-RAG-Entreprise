@@ -27,11 +27,17 @@ logger = logging.getLogger(__name__)
 CHROMA_DIR = "./chroma_db"
 UPLOAD_DIR = "./uploads"
 EMBEDDING_MODEL = "gemini-embedding-001"
-LLM_MODEL = "llama-3.3-70b-versatile"
+LLM_MODEL = "openai/gpt-oss-120b"
 
 # --- Global state ---
 qa_chain = None
 doc_info = {"filename": None, "pages": 0, "chunks": 0, "ready": False}
+
+
+def format_context(docs):
+    """Join retrieved chunks in document order, not similarity order."""
+    ordered = sorted(docs, key=lambda d: (d.metadata.get("page", 0), d.metadata.get("start_index", 0)))
+    return "\n\n".join(d.page_content for d in ordered)
 
 
 def build_chain(vectorstore):
@@ -42,7 +48,8 @@ def build_chain(vectorstore):
     prompt = PromptTemplate(
         template="""Tu es un assistant expert en analyse de documents. Réponds à la question en te basant UNIQUEMENT sur le contexte fourni.
 Si le contexte ne contient pas assez d'informations, dis-le clairement.
-Réponds de manière structurée et précise.
+N'ajoute aucune supposition ni déduction : pas de "probablement", et aucun détail, outil ou méthode que le contexte ne rattache pas explicitement à l'élément demandé.
+Réponds de manière concise et précise, avec des phrases ou des listes à puces. N'utilise jamais de tableaux ni de titres Markdown.
 
 Contexte:
 {context}
@@ -55,7 +62,7 @@ Réponse:""",
 
     return (
         {
-            "context": retriever | (lambda docs: "\n\n".join(d.page_content for d in docs)),
+            "context": retriever | format_context,
             "question": RunnablePassthrough(),
         }
         | prompt
@@ -146,7 +153,7 @@ async def upload_pdf(file: UploadFile = File(...)):
         if num_pages == 0:
             raise HTTPException(status_code=400, detail="Le PDF est vide ou illisible.")
 
-        splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
+        splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200, add_start_index=True)
         chunks = splitter.split_documents(documents)
         logger.info(f"Split: {len(chunks)} chunks")
 

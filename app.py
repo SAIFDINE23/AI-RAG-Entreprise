@@ -11,7 +11,7 @@ from langchain_core.output_parsers import StrOutputParser
 # --- Configuration ---
 CHROMA_DIR = "./chroma_db"
 EMBEDDING_MODEL = "gemini-embedding-001"
-LLM_MODEL = "llama-3.3-70b-versatile"
+LLM_MODEL = "openai/gpt-oss-120b"
 
 
 def main() -> None:
