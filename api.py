@@ -14,7 +14,8 @@ from pydantic import BaseModel
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_groq import ChatGroq
 from langchain_core.prompts import PromptTemplate
-from langchain_core.runnables import RunnablePassthrough
+from langchain_core.runnables import RunnableLambda
+from langchain_core.documents import Document
 from langchain_core.output_parsers import StrOutputParser
 
 import documents
@@ -29,6 +30,16 @@ UPLOAD_DIR = "./uploads"
 EMBEDDING_MODEL = "gemini-embedding-001"
 LLM_MODEL = "openai/gpt-oss-120b"
 MAX_UPLOAD_BYTES = 20 * 1024 * 1024
+TOP_K = 4
+# Jusqu'à cette taille d'index, le modèle reçoit tout : aucun passage ne peut être oublié.
+FULL_CONTEXT_MAX_CHUNKS = 20
+
+FULL_SCOPE = "Le contexte contient l'intégralité de tous les documents chargés."
+PARTIAL_SCOPE = (
+    "Le contexte ne contient que quelques extraits des documents. L'absence d'une information "
+    "dans ces extraits ne prouve rien : n'affirme jamais qu'elle figure \"uniquement\" dans un "
+    "document ou qu'aucun autre ne la contient, et précise que la liste peut être incomplète."
+)
 
 def format_context(docs):
     """Group chunks by document (best match first), each group in reading order."""
@@ -42,15 +53,25 @@ def format_context(docs):
     return "\n\n".join(blocks)
 
 
+def retrieve(vectorstore, question):
+    """Return (chunks, scope note): the whole index when it is small, else the closest chunks."""
+    data = vectorstore.get(limit=FULL_CONTEXT_MAX_CHUNKS + 1)
+    if len(data["ids"]) <= FULL_CONTEXT_MAX_CHUNKS:
+        chunks = [Document(page_content=t, metadata=m) for t, m in zip(data["documents"], data["metadatas"])]
+        chunks.sort(key=lambda d: d.metadata.get("source", ""))
+        return chunks, FULL_SCOPE
+    return vectorstore.similarity_search(question, k=TOP_K), PARTIAL_SCOPE
+
+
 def build_chain(vectorstore):
     """Build the RAG chain from a vector store."""
-    retriever = vectorstore.as_retriever(search_kwargs={"k": 4})
     llm = ChatGroq(model=LLM_MODEL, temperature=0)
 
     prompt = PromptTemplate(
         template="""Tu es un assistant expert en analyse de documents. Réponds à la question en te basant UNIQUEMENT sur le contexte fourni.
 Si le contexte ne contient pas assez d'informations, dis-le clairement.
 Le contexte peut venir de plusieurs documents, chacun introduit par "[Document : nom]". N'attribue jamais à un document une information tirée d'un autre.
+{scope}
 N'ajoute aucune supposition ni déduction : pas de "probablement", et aucun détail, outil ou méthode que le contexte ne rattache pas explicitement à l'élément demandé.
 Réponds de manière concise et précise, avec des phrases ou des listes à puces. N'utilise jamais de tableaux ni de titres Markdown.
 
@@ -60,14 +81,15 @@ Contexte:
 Question: {question}
 
 Réponse:""",
-        input_variables=["context", "question"],
+        input_variables=["context", "question", "scope"],
     )
 
+    def gather(question):
+        chunks, scope = retrieve(vectorstore, question)
+        return {"context": format_context(chunks), "question": question, "scope": scope}
+
     return (
-        {
-            "context": retriever | format_context,
-            "question": RunnablePassthrough(),
-        }
+        RunnableLambda(gather)
         | prompt
         | llm
         | StrOutputParser()
