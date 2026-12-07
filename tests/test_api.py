@@ -273,3 +273,9 @@ def test_chaque_page_a_son_repere():
     context, sources = api.format_context(docs)
     assert sources == {"S1": {"filename": "x.pdf", "page": 1}, "S2": {"filename": "x.pdf", "page": 7}}
     assert context.index("page 7") < context.index("C")
+
+
+def test_pied_de_page_aida_retire():
+    page = "Distance de 20 m.\nAIDA - 07/12/2026 - seule la version publi??e au journal officiel fait foi\n"
+    assert documents.PAGE_FOOTER.sub("", page).strip() == "Distance de 20 m."
+    assert documents.PAGE_FOOTER.sub("", "Voir AIDA - la version qui fait foi") == "Voir AIDA - la version qui fait foi"

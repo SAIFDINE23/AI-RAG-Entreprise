@@ -4,6 +4,7 @@ La collection est la seule source de vérité : chaque chunk porte l'identifiant
 de son document (`doc_id`), qui reste stable quand le contenu est remplacé.
 """
 import hashlib
+import re
 import threading
 from datetime import datetime, timezone
 
@@ -12,6 +13,9 @@ from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 BATCH_SIZE = 1000  # Chroma limite la taille d'un envoi
+
+# Pied de page ajouté par l'export PDF d'AIDA sur chaque page.
+PAGE_FOOTER = re.compile(r"(?m)^AIDA - \d{2}/\d{2}/\d{4} - seule la version .*fait foi\s*$")
 
 _lock = threading.Lock()
 
@@ -59,6 +63,8 @@ def _load_chunks(path: str):
         pages = PyPDFLoader(path).load()
     except Exception as e:
         raise UnreadablePDF(f"PDF illisible : {e}") from e
+    for page in pages:
+        page.page_content = PAGE_FOOTER.sub("", page.page_content).strip()
     splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200, add_start_index=True)
     chunks = splitter.split_documents(pages)
     if not chunks:
