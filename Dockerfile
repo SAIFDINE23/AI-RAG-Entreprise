@@ -20,12 +20,12 @@ RUN apt-get update && \
     apt-get install -y --no-install-recommends gcc build-essential && \
     rm -rf /var/lib/apt/lists/*
 
-COPY requirements.txt .
+COPY requirements.lock .
 
 # Installer les dépendances Python dans un venv isolé
 RUN python -m venv /opt/venv && \
     /opt/venv/bin/pip install --no-cache-dir --upgrade pip && \
-    /opt/venv/bin/pip install --no-cache-dir -r requirements.txt
+    /opt/venv/bin/pip install --no-cache-dir -r requirements.lock
 
 
 # --- Stage 2 : Image finale minimale ---
@@ -57,7 +57,7 @@ COPY api.py .
 COPY app.py .
 COPY app_demo.py .
 COPY ingest.py .
-COPY requirements.txt .
+COPY requirements.lock .
 COPY static/ ./static/
 
 # Créer les répertoires writables nécessaires au runtime

@@ -330,7 +330,15 @@
         try {
             showProgress("🔍 Analyse et vectorisation du document...", "", 40);
 
-            const res = await fetch("/api/upload", { method: "POST", body: formData });
+            let res = await sendUpload(formData);
+            if (res.status === 401) {
+                const key = prompt("Clé d'administration (ADMIN_API_KEY) :");
+                if (key) {
+                    sessionStorage.setItem("adminKey", key.trim());
+                    res = await sendUpload(formData);
+                }
+                if (res.status === 401) sessionStorage.removeItem("adminKey");
+            }
 
             if (!res.ok) {
                 const err = await res.json();
@@ -345,6 +353,15 @@
         } catch (err) {
             showProgress("❌ " + err.message, "error", 0);
         }
+    }
+
+    function sendUpload(formData) {
+        const key = sessionStorage.getItem("adminKey");
+        return fetch("/api/upload", {
+            method: "POST",
+            body: formData,
+            headers: key ? { "X-Admin-Key": key } : {},
+        });
     }
 
     function showProgress(text, cls, pct) {
@@ -442,8 +459,17 @@
         return div;
     }
 
-    function formatText(text) {
+    function escapeHtml(text) {
         return text
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+    }
+
+    function formatText(text) {
+        return escapeHtml(text)
             .replace(/\n/g, "<br>")
             .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
             .replace(/\*(.*?)\*/g, "<em>$1</em>");

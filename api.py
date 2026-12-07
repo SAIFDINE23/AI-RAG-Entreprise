@@ -1,11 +1,12 @@
 import os
-import shutil
+import re
+import secrets
 import logging
 import traceback
 from contextlib import asynccontextmanager
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, UploadFile, File, HTTPException
+from fastapi import FastAPI, UploadFile, File, HTTPException, Header, Depends
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
@@ -28,6 +29,7 @@ CHROMA_DIR = "./chroma_db"
 UPLOAD_DIR = "./uploads"
 EMBEDDING_MODEL = "gemini-embedding-001"
 LLM_MODEL = "openai/gpt-oss-120b"
+MAX_UPLOAD_BYTES = 20 * 1024 * 1024
 
 # --- Global state ---
 qa_chain = None
@@ -69,6 +71,25 @@ Réponse:""",
         | llm
         | StrOutputParser()
     )
+
+
+def safe_filename(name: str | None) -> str:
+    """Reduce a client-supplied filename to a harmless PDF basename."""
+    base = (name or "").replace("\\", "/").split("/")[-1]
+    base = re.sub(r"[^\w.\- ()]", "_", base).strip(" .")
+    stem, ext = os.path.splitext(base)
+    if ext.lower() != ".pdf" or not stem:
+        raise HTTPException(status_code=400, detail="Seuls les fichiers PDF sont acceptés.")
+    return stem[:100] + ext
+
+
+def require_admin(x_admin_key: str | None = Header(default=None)) -> None:
+    """Protect routes that modify the index. Closed if no key is configured."""
+    expected = os.environ.get("ADMIN_API_KEY", "")
+    if not expected:
+        raise HTTPException(status_code=503, detail="Upload désactivé : ADMIN_API_KEY n'est pas configurée.")
+    if not secrets.compare_digest((x_admin_key or "").encode(), expected.encode()):
+        raise HTTPException(status_code=401, detail="Clé d'administration absente ou incorrecte.")
 
 
 @asynccontextmanager
@@ -126,17 +147,18 @@ async def status():
     return DocStatus(**doc_info)
 
 
-@app.post("/api/upload")
+@app.post("/api/upload", dependencies=[Depends(require_admin)])
 async def upload_pdf(file: UploadFile = File(...)):
     """Upload a PDF, ingest it into ChromaDB, and build the RAG chain."""
     global qa_chain, doc_info
 
-    if not file.filename.lower().endswith(".pdf"):
-        raise HTTPException(status_code=400, detail="Seuls les fichiers PDF sont acceptés.")
+    filename = safe_filename(file.filename)
+    content = await file.read(MAX_UPLOAD_BYTES + 1)
+    if len(content) > MAX_UPLOAD_BYTES:
+        raise HTTPException(status_code=413, detail=f"PDF trop volumineux (maximum {MAX_UPLOAD_BYTES // (1024 * 1024)} Mo).")
 
-    filepath = os.path.join(UPLOAD_DIR, file.filename)
+    filepath = os.path.join(UPLOAD_DIR, filename)
     try:
-        content = await file.read()
         with open(filepath, "wb") as f:
             f.write(content)
         logger.info(f"PDF sauvegardé: {filepath}")
@@ -179,14 +201,14 @@ async def upload_pdf(file: UploadFile = File(...)):
         logger.info("RAG chain construite")
 
         doc_info = {
-            "filename": file.filename,
+            "filename": filename,
             "pages": num_pages,
             "chunks": len(chunks),
             "ready": True,
         }
 
         return {
-            "message": f"'{file.filename}' analysé avec succès",
+            "message": f"'{filename}' analysé avec succès",
             "pages": num_pages,
             "chunks": len(chunks),
         }

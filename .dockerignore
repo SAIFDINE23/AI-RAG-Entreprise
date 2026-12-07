@@ -20,6 +20,10 @@ Dockerfile
 docker-compose.yml
 .dockerignore
 
+# Tests
+tests/
+.pytest_cache/
+
 # K8s & CI/CD
 k8s/
 .github/
