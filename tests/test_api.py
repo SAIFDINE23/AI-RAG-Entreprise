@@ -279,3 +279,29 @@ def test_pied_de_page_aida_retire():
     page = "Distance de 20 m.\nAIDA - 07/12/2026 - seule la version publi??e au journal officiel fait foi\n"
     assert documents.PAGE_FOOTER.sub("", page).strip() == "Distance de 20 m."
     assert documents.PAGE_FOOTER.sub("", "Voir AIDA - la version qui fait foi") == "Voir AIDA - la version qui fait foi"
+
+
+class QuotaStore:
+    def __init__(self, failures, message):
+        self.failures, self.message, self.added = failures, message, []
+
+    def add_documents(self, chunks, ids):
+        if self.failures:
+            self.failures -= 1
+            raise RuntimeError(self.message)
+        self.added += ids
+
+
+def test_quota_par_minute_on_patiente_puis_on_reessaie(monkeypatch):
+    waits = []
+    monkeypatch.setattr(documents.time, "sleep", waits.append)
+    store = QuotaStore(2, "429 RESOURCE_EXHAUSTED. Please retry in 21.5s.")
+    documents._add_batch(store, ["a"], ["1"])
+    assert store.added == ["1"] and waits == [23.5, 23.5]
+
+
+@pytest.mark.parametrize("message", ["RESOURCE_EXHAUSTED quota PerDay", "clé invalide"])
+def test_autres_erreurs_non_reessayees(monkeypatch, message):
+    monkeypatch.setattr(documents.time, "sleep", lambda s: pytest.fail("ne doit pas attendre"))
+    with pytest.raises(RuntimeError):
+        documents._add_batch(QuotaStore(1, message), ["a"], ["1"])

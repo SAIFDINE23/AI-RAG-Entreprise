@@ -4,15 +4,20 @@ La collection est la seule source de vérité : chaque chunk porte l'identifiant
 de son document (`doc_id`), qui reste stable quand le contenu est remplacé.
 """
 import hashlib
+import logging
 import re
 import threading
+import time
 from datetime import datetime, timezone
 
 from langchain_chroma import Chroma
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-BATCH_SIZE = 1000  # Chroma limite la taille d'un envoi
+BATCH_SIZE = 90  # l'offre gratuite de Gemini accepte 100 extraits par minute
+MAX_QUOTA_WAITS = 10  # attentes consécutives avant d'abandonner
+
+logger = logging.getLogger(__name__)
 
 # Pied de page ajouté par l'export PDF d'AIDA sur chaque page.
 PAGE_FOOTER = re.compile(r"(?m)^AIDA - \d{2}/\d{2}/\d{4} - seule la version .*fait foi\s*$")
@@ -72,6 +77,23 @@ def _load_chunks(path: str):
     return chunks, len(pages)
 
 
+def _add_batch(store: Chroma, chunks, ids) -> None:
+    """Enregistre un paquet, en patientant si le quota par minute est atteint."""
+    for attempt in range(MAX_QUOTA_WAITS + 1):
+        try:
+            store.add_documents(chunks, ids=ids)
+            return
+        except Exception as e:
+            message = str(e)
+            # Un quota journalier épuisé ne se débloque pas en attendant quelques secondes.
+            if "RESOURCE_EXHAUSTED" not in message or "PerDay" in message or attempt == MAX_QUOTA_WAITS:
+                raise
+            delay = re.search(r"retry in ([0-9.]+)s", message)
+            seconds = float(delay.group(1)) + 2 if delay else 60
+            logger.info(f"Quota d'embedding atteint, nouvel essai dans {seconds:.0f} s")
+            time.sleep(seconds)
+
+
 def index_document(store: Chroma, path: str, filename: str, doc_id: str | None = None) -> dict:
     """Ajoute un document, ou le remplace s'il existe déjà.
 
@@ -105,7 +127,7 @@ def index_document(store: Chroma, path: str, filename: str, doc_id: str | None =
         try:
             for start in range(0, len(chunks), BATCH_SIZE):
                 end = start + BATCH_SIZE
-                store.add_documents(chunks[start:end], ids=ids[start:end])
+                _add_batch(store, chunks[start:end], ids[start:end])
         except Exception:
             partial = list(set(ids) - old_ids)
             if partial:
