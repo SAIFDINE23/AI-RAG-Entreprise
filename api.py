@@ -14,7 +14,7 @@ from pydantic import BaseModel
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_groq import ChatGroq
 from langchain_core.prompts import PromptTemplate
-from langchain_core.runnables import RunnableLambda
+from langchain_core.runnables import RunnableLambda, RunnablePassthrough
 from langchain_core.documents import Document
 from langchain_core.output_parsers import StrOutputParser
 
@@ -42,15 +42,47 @@ PARTIAL_SCOPE = (
 )
 
 def format_context(docs):
-    """Group chunks by document (best match first), each group in reading order."""
+    """Group chunks by document (best match first), each group in reading order.
+
+    Chaque page reçoit un repère (S1, S2...) que le modèle cite. Retourne le texte
+    du contexte et la table repère -> (fichier, page).
+    """
     groups = {}
     for d in docs:
         groups.setdefault(d.metadata.get("source", "inconnu"), []).append(d)
-    blocks = []
+    blocks, sources = [], {}
     for source, chunks in groups.items():
         chunks.sort(key=lambda d: (d.metadata.get("page", 0), d.metadata.get("start_index", 0)))
-        blocks.append(f"[Document : {source}]\n" + "\n\n".join(d.page_content for d in chunks))
-    return "\n\n".join(blocks)
+        parts, current = [f"[Document : {source}]"], None
+        for d in chunks:
+            # Chroma compte les pages à partir de 0, le lecteur PDF à partir de 1.
+            page = d.metadata["page"] + 1 if "page" in d.metadata else None
+            if current is None or sources[current]["page"] != page:
+                current = f"S{len(sources) + 1}"
+                sources[current] = {"filename": source, "page": page}
+                parts.append(f"[{current}]" + (f" page {page}" if page else ""))
+            parts.append(d.page_content)
+        blocks.append("\n\n".join(parts))
+    return "\n\n".join(blocks), sources
+
+
+# Accepte aussi les variantes que produisent certains modèles : 【S1】, [S1, S2], 【S1†L3-L5】.
+CITATION = re.compile(r"[\[【]\s*(S\d+(?:\s*[,;]\s*S\d+)*)[^\[\]【】]*[\]】]")
+
+
+def resolve_citations(answer, sources):
+    """Renumérote les repères cités ([1], [2]...) et supprime ceux qui n'existent pas."""
+    numbers = {}
+
+    def replace(match):
+        refs = []
+        for label in re.findall(r"S\d+", match.group(1)):
+            if label in sources:
+                refs.append(f"[{numbers.setdefault(label, len(numbers) + 1)}]")
+        return "".join(refs)
+
+    text = CITATION.sub(replace, answer)
+    return text, [{"ref": n, **sources[label]} for label, n in numbers.items()]
 
 
 def retrieve(vectorstore, question):
@@ -74,6 +106,7 @@ Le contexte peut venir de plusieurs documents, chacun introduit par "[Document :
 {scope}
 N'ajoute aucune supposition ni déduction : pas de "probablement", et aucun détail, outil ou méthode que le contexte ne rattache pas explicitement à l'élément demandé.
 Réponds de manière concise et précise, avec des phrases ou des listes à puces. N'utilise jamais de tableaux ni de titres Markdown.
+Après chaque affirmation, cite le repère du passage qui la justifie, par exemple [S1] ou [S2][S3]. N'utilise que les repères présents dans le contexte, et n'en mets aucun si le contexte ne permet pas de répondre.
 
 Contexte:
 {context}
@@ -86,13 +119,17 @@ Réponse:""",
 
     def gather(question):
         chunks, scope = retrieve(vectorstore, question)
-        return {"context": format_context(chunks), "question": question, "scope": scope}
+        context, sources = format_context(chunks)
+        return {"context": context, "question": question, "scope": scope, "sources": sources}
+
+    def finalize(state):
+        answer, sources = resolve_citations(state["answer"], state["sources"])
+        return {"answer": answer, "sources": sources}
 
     return (
         RunnableLambda(gather)
-        | prompt
-        | llm
-        | StrOutputParser()
+        | RunnablePassthrough.assign(answer=prompt | llm | StrOutputParser())
+        | RunnableLambda(finalize)
     )
 
 
@@ -141,8 +178,15 @@ class Question(BaseModel):
     question: str
 
 
+class Source(BaseModel):
+    ref: int
+    filename: str
+    page: int | None
+
+
 class Answer(BaseModel):
     answer: str
+    sources: list[Source]
 
 
 class IndexStatus(BaseModel):
@@ -248,7 +292,7 @@ def ask(payload: Question):
         raise HTTPException(status_code=400, detail="Aucun document chargé. Veuillez d'abord uploader un PDF.")
     try:
         chain = build_chain(documents.open_store(CHROMA_DIR, get_embeddings()))
-        return Answer(answer=chain.invoke(payload.question))
+        return Answer(**chain.invoke(payload.question))
     except Exception as e:
         logger.exception("Erreur de génération")
         raise HTTPException(status_code=500, detail=str(e))

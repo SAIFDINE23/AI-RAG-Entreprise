@@ -108,7 +108,30 @@ def test_upload_puis_question(client):
     assert response.status_code == 200, response.text
     assert response.json()["chunks"] == 1
     assert client.get("/api/status").json() == {"documents": 1, "chunks": 1, "ready": True}
-    assert client.post("/api/ask", json={"question": "Que dit le document ?"}).json() == {"answer": "réponse simulée"}
+    assert client.post("/api/ask", json={"question": "Que dit le document ?"}).json() == {
+        "answer": "réponse simulée", "sources": []}
+
+
+def test_la_reponse_cite_le_fichier_et_la_page(client, monkeypatch):
+    upload(client, name="arrete.pdf")
+    monkeypatch.setattr(api, "ChatGroq", lambda **_: FakeListChatModel(responses=["Bonjour [S1]. Inventé [S9]."]))
+    assert client.post("/api/ask", json={"question": "?"}).json() == {
+        "answer": "Bonjour [1]. Inventé .",
+        "sources": [{"ref": 1, "filename": "arrete.pdf", "page": 1}],
+    }
+
+
+@pytest.mark.parametrize("raw, expected", [
+    ("a [S2] b [S1] c [S2]", "a [1] b [2] c [1]"),
+    ("a [S2, S1]", "a [1][2]"),
+    ("a 【S2†L3-L5】", "a [1]"),
+    ("article [3] inchangé [S2]", "article [3] inchangé [1]"),
+])
+def test_citations_renumerotees_dans_l_ordre(raw, expected):
+    sources = {"S1": {"filename": "a.pdf", "page": 1}, "S2": {"filename": "b.pdf", "page": 4}}
+    text, cited = api.resolve_citations(raw, sources)
+    assert text == expected
+    assert cited[0] == {"ref": 1, "filename": "b.pdf", "page": 4}
 
 
 def test_question_sans_document(client):
@@ -207,7 +230,12 @@ def test_extraits_groupes_par_document_et_dans_l_ordre():
         Document(page_content="Z", metadata={"source": "y.pdf", "page": 0, "start_index": 0}),
         Document(page_content="A", metadata={"source": "x.pdf", "page": 0, "start_index": 0}),
     ]
-    assert api.format_context(docs) == "[Document : x.pdf]\nA\n\nB\n\n[Document : y.pdf]\nZ"
+    context, sources = api.format_context(docs)
+    assert context == (
+        "[Document : x.pdf]\n\n[S1] page 1\n\nA\n\nB\n\n"
+        "[Document : y.pdf]\n\n[S2] page 1\n\nZ"
+    )
+    assert sources == {"S1": {"filename": "x.pdf", "page": 1}, "S2": {"filename": "y.pdf", "page": 1}}
 
 
 class FakeStore:
@@ -237,3 +265,10 @@ def test_large_index_is_searched_and_flagged_partial():
     assert len(chunks) == api.TOP_K
     assert scope == api.PARTIAL_SCOPE
 
+
+
+def test_chaque_page_a_son_repere():
+    docs = [Document(page_content=t, metadata={"source": "x.pdf", "page": p}) for t, p in [("C", 6), ("A", 0), ("B", 0)]]
+    context, sources = api.format_context(docs)
+    assert sources == {"S1": {"filename": "x.pdf", "page": 1}, "S2": {"filename": "x.pdf", "page": 7}}
+    assert context.index("page 7") < context.index("C")
