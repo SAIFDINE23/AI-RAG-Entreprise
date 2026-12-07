@@ -10,6 +10,7 @@ __pycache__/
 chroma_db/
 uploads/
 doc.pdf
+corpus/
 
 # IDE
 .vscode/

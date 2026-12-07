@@ -6,6 +6,7 @@ from langchain_core.embeddings import DeterministicFakeEmbedding
 from langchain_core.language_models import FakeListChatModel
 
 import api
+import documents
 
 KEY = "cle-de-test"
 
@@ -39,8 +40,6 @@ def uploads(tmp_path, monkeypatch):
     directory.mkdir(parents=True)
     monkeypatch.setattr(api, "UPLOAD_DIR", str(directory))
     monkeypatch.setattr(api, "CHROMA_DIR", str(tmp_path / "app" / "chroma_db"))
-    monkeypatch.setattr(api, "qa_chain", None)
-    monkeypatch.setattr(api, "doc_info", {"filename": None, "pages": 0, "chunks": 0, "ready": False})
     monkeypatch.setattr(api, "GoogleGenerativeAIEmbeddings", lambda **_: DeterministicFakeEmbedding(size=16))
     monkeypatch.setattr(api, "ChatGroq", lambda **_: FakeListChatModel(responses=["réponse simulée"]))
     monkeypatch.setenv("ADMIN_API_KEY", KEY)
@@ -88,11 +87,27 @@ def test_fichier_trop_volumineux_refuse(client, uploads, monkeypatch):
     assert list(uploads.iterdir()) == []
 
 
+def listing(client):
+    return {d["filename"]: d for d in client.get("/api/documents").json()}
+
+
+def chunk_texts():
+    return sorted(documents.open_store(api.CHROMA_DIR).get()["documents"])
+
+
+def admin(client, method, doc_id, **kwargs):
+    return client.request(method, f"/api/documents/{doc_id}", headers={"X-Admin-Key": KEY}, **kwargs)
+
+
+def pdf_file(name, text):
+    return {"file": (name, make_pdf(text), "application/pdf")}
+
+
 def test_upload_puis_question(client):
     response = upload(client)
     assert response.status_code == 200, response.text
     assert response.json()["chunks"] == 1
-    assert client.get("/api/status").json()["ready"] is True
+    assert client.get("/api/status").json() == {"documents": 1, "chunks": 1, "ready": True}
     assert client.post("/api/ask", json={"question": "Que dit le document ?"}).json() == {"answer": "réponse simulée"}
 
 
@@ -100,10 +115,96 @@ def test_question_sans_document(client):
     assert client.post("/api/ask", json={"question": "?"}).status_code == 400
 
 
-def test_extraits_remis_dans_l_ordre_du_document():
+def test_un_second_document_n_efface_pas_le_premier(client, uploads):
+    upload(client, name="a.pdf", content=make_pdf("Alpha"))
+    upload(client, name="b.pdf", content=make_pdf("Bravo"))
+    assert list(listing(client)) == ["a.pdf", "b.pdf"]
+    assert chunk_texts() == ["Alpha", "Bravo"]
+    assert sorted(p.name for p in uploads.iterdir()) == ["a.pdf", "b.pdf"]
+
+
+@pytest.mark.parametrize("content", [make_pdf("Version 2"), make_pdf("Version 1")])
+def test_meme_nom_remplace_sans_doublon(client, content):
+    first = upload(client, content=make_pdf("Version 1")).json()
+    second = upload(client, content=content).json()
+    assert second["replaced"] is True and second["doc_id"] == first["doc_id"]
+    assert len(chunk_texts()) == 1
+
+
+def test_remplacement_avec_un_autre_nom_garde_l_identifiant(client, uploads):
+    doc_id = upload(client, name="arrete-v1.pdf", content=make_pdf("Version 1")).json()["doc_id"]
+    response = admin(client, "PUT", doc_id, files=pdf_file("arrete-v2.pdf", "Version 2"))
+    assert response.status_code == 200, response.text
+    assert listing(client)["arrete-v2.pdf"]["doc_id"] == doc_id
+    assert chunk_texts() == ["Version 2"]
+    assert [p.name for p in uploads.iterdir()] == ["arrete-v2.pdf"]
+    # L'ancien nom redevient libre et désigne un nouveau document.
+    assert upload(client, name="arrete-v1.pdf").json()["doc_id"] != doc_id
+
+
+def test_remplacement_vers_un_nom_deja_pris_refuse(client):
+    doc_id = upload(client, name="a.pdf").json()["doc_id"]
+    upload(client, name="b.pdf")
+    assert admin(client, "PUT", doc_id, files=pdf_file("b.pdf", "x")).status_code == 409
+
+
+def test_suppression_d_un_seul_document(client, uploads):
+    doc_id = upload(client, name="a.pdf", content=make_pdf("Alpha")).json()["doc_id"]
+    upload(client, name="b.pdf", content=make_pdf("Bravo"))
+    assert admin(client, "DELETE", doc_id).status_code == 200
+    assert chunk_texts() == ["Bravo"]
+    assert [p.name for p in uploads.iterdir()] == ["b.pdf"]
+
+
+@pytest.mark.parametrize("method", ["PUT", "DELETE"])
+def test_document_inconnu(client, method):
+    files = pdf_file("a.pdf", "x") if method == "PUT" else None
+    assert admin(client, method, "inconnu", files=files).status_code == 404
+
+
+@pytest.mark.parametrize("method", ["PUT", "DELETE"])
+def test_modification_refusee_sans_cle(client, method):
+    doc_id = upload(client).json()["doc_id"]
+    assert client.request(method, f"/api/documents/{doc_id}").status_code in (401, 422)
+    assert len(chunk_texts()) == 1
+
+
+@pytest.mark.parametrize("content", [b"pas un pdf", make_pdf("")])
+def test_pdf_inexploitable_conserve_l_ancienne_version(client, uploads, content):
+    upload(client, content=make_pdf("Version 1"))
+    assert upload(client, content=content).status_code == 400
+    assert chunk_texts() == ["Version 1"]
+    assert (uploads / "doc.pdf").read_bytes() == make_pdf("Version 1")
+    assert [p.name for p in uploads.iterdir()] == ["doc.pdf"]
+
+
+def test_panne_d_embedding_conserve_l_ancienne_version(client, uploads, monkeypatch):
+    upload(client, content=make_pdf("Version 1"))
+
+    class Broken(DeterministicFakeEmbedding):
+        def embed_documents(self, texts):
+            raise RuntimeError("quota dépassé")
+
+    monkeypatch.setattr(api, "GoogleGenerativeAIEmbeddings", lambda **_: Broken(size=16))
+    assert upload(client, content=make_pdf("Version 2")).status_code == 500
+    assert chunk_texts() == ["Version 1"]
+    assert (uploads / "doc.pdf").read_bytes() == make_pdf("Version 1")
+
+
+def test_mise_a_niveau_d_un_ancien_index(client):
+    store = documents.open_store(api.CHROMA_DIR, DeterministicFakeEmbedding(size=16))
+    store.add_documents([Document(page_content="Ancien", metadata={"source": "./uploads/cv.pdf", "page": 0})])
+    assert documents.migrate_legacy(store) == 1
+    assert documents.migrate_legacy(store) == 0
+    doc_id = listing(client)["cv.pdf"]["doc_id"]
+    assert upload(client, name="cv.pdf", content=make_pdf("Nouveau")).json()["doc_id"] == doc_id
+    assert chunk_texts() == ["Nouveau"]
+
+
+def test_extraits_groupes_par_document_et_dans_l_ordre():
     docs = [
-        Document(page_content="C", metadata={"page": 1, "start_index": 0}),
-        Document(page_content="B", metadata={"page": 0, "start_index": 800}),
-        Document(page_content="A", metadata={"page": 0, "start_index": 0}),
+        Document(page_content="B", metadata={"source": "x.pdf", "page": 0, "start_index": 800}),
+        Document(page_content="Z", metadata={"source": "y.pdf", "page": 0, "start_index": 0}),
+        Document(page_content="A", metadata={"source": "x.pdf", "page": 0, "start_index": 0}),
     ]
-    assert api.format_context(docs) == "A\n\nB\n\nC"
+    assert api.format_context(docs) == "[Document : x.pdf]\nA\n\nB\n\n[Document : y.pdf]\nZ"

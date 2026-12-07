@@ -209,6 +209,20 @@
         .btn-upload-new:hover { background: #64748b; }
         .btn-icon svg { width: 20px; height: 20px; }
 
+        /* Documents */
+        .doc-list { margin-top: 24px; text-align: left; max-height: 240px; overflow-y: auto; }
+        .doc-row {
+            display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+            border: 1px solid #334155; border-radius: 10px; margin-bottom: 8px; font-size: 13px;
+        }
+        .doc-row .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .doc-row .meta { color: #94a3b8; white-space: nowrap; }
+        .doc-row button { background: none; border: none; color: #f87171; cursor: pointer; font-size: 13px; }
+        .btn-chat {
+            display: none; margin-top: 16px; width: 100%; padding: 12px; border: none;
+            border-radius: 12px; background: #6366f1; color: white; cursor: pointer; font-size: 14px;
+        }
+
         /* Scrollbar */
         #chat::-webkit-scrollbar { width: 6px; }
         #chat::-webkit-scrollbar-track { background: transparent; }
@@ -229,14 +243,14 @@
     <div id="upload-screen">
         <div class="upload-card">
             <div class="upload-icon">📄</div>
-            <h2>Chargez votre document</h2>
-            <p>Uploadez un fichier PDF pour commencer l'analyse.<br>L'assistant répondra à vos questions sur son contenu.</p>
+            <h2>Vos documents</h2>
+            <p>Ajoutez des fichiers PDF. Un fichier du même nom remplace l'ancien.<br>L'assistant répond à partir de tous les documents.</p>
 
             <div class="drop-zone" id="drop-zone">
-                <input type="file" id="file-input" accept=".pdf" />
+                <input type="file" id="file-input" accept=".pdf" multiple />
                 <div class="icon">⬆️</div>
                 <div class="text">
-                    Glissez-déposez votre PDF ici<br>
+                    Glissez-déposez vos PDF ici<br>
                     ou <span onclick="document.getElementById('file-input').click()">parcourez vos fichiers</span>
                 </div>
             </div>
@@ -245,6 +259,9 @@
                 <div class="progress-bar"><div class="fill" id="progress-fill"></div></div>
                 <div class="progress-text" id="progress-text">Préparation...</div>
             </div>
+
+            <div class="doc-list" id="doc-list"></div>
+            <button class="btn-chat" id="btn-chat" onclick="showChat()">Poser des questions</button>
         </div>
     </div>
 
@@ -259,14 +276,14 @@
         </div>
 
         <div id="input-area">
-            <button class="btn-icon btn-upload-new" onclick="showUpload()" title="Charger un autre PDF">
+            <button class="btn-icon btn-upload-new" onclick="showUpload()" title="Gérer les documents">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                     <polyline points="17 8 12 3 7 8"></polyline>
                     <line x1="12" y1="3" x2="12" y2="15"></line>
                 </svg>
             </button>
-            <input type="text" id="question" placeholder="Posez votre question sur le document..." autocomplete="off" />
+            <input type="text" id="question" placeholder="Posez votre question sur vos documents..." autocomplete="off" />
             <button class="btn-icon btn-send" id="send-btn" onclick="sendQuestion()">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="22" y1="2" x2="11" y2="13"></line>
@@ -291,15 +308,10 @@
     const progressFill = document.getElementById("progress-fill");
     const progressText = document.getElementById("progress-text");
 
-    // --- Check if a doc is already loaded ---
+    // --- Open the chat directly if documents are already indexed ---
     (async () => {
-        try {
-            const res = await fetch("/api/status");
-            const data = await res.json();
-            if (data.ready) {
-                showChat(data.filename, data.pages, data.chunks);
-            }
-        } catch (e) {}
+        const docs = await refreshDocuments();
+        if (docs.length) showChat();
     })();
 
     // --- Drag & Drop ---
@@ -309,59 +321,89 @@
     dropZone.addEventListener("drop", (e) => {
         e.preventDefault();
         dropZone.classList.remove("dragover");
-        if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+        if (e.dataTransfer.files.length) handleFiles([...e.dataTransfer.files]);
     });
     fileInput.addEventListener("change", () => {
-        if (fileInput.files.length) handleFile(fileInput.files[0]);
+        if (fileInput.files.length) handleFiles([...fileInput.files]);
     });
 
-    async function handleFile(file) {
-        if (!file.name.toLowerCase().endsWith(".pdf")) {
-            showProgress("❌ Seuls les fichiers PDF sont acceptés.", "error");
-            return;
-        }
-
-        progressContainer.style.display = "block";
-        showProgress("📤 Upload en cours...", "", 10);
-
-        const formData = new FormData();
-        formData.append("file", file);
-
-        try {
-            showProgress("🔍 Analyse et vectorisation du document...", "", 40);
-
-            let res = await sendUpload(formData);
-            if (res.status === 401) {
-                const key = prompt("Clé d'administration (ADMIN_API_KEY) :");
-                if (key) {
-                    sessionStorage.setItem("adminKey", key.trim());
-                    res = await sendUpload(formData);
-                }
-                if (res.status === 401) sessionStorage.removeItem("adminKey");
+    async function handleFiles(files) {
+        const errors = [];
+        let done = 0;
+        for (const [i, file] of files.entries()) {
+            showProgress(`🔍 Analyse de ${file.name} (${i + 1}/${files.length})...`, "", (i / files.length) * 100);
+            const formData = new FormData();
+            formData.append("file", file);
+            try {
+                const res = await adminFetch("/api/upload", { method: "POST", body: formData });
+                if (!res.ok) throw new Error((await res.json()).detail || `Erreur ${res.status}`);
+                done++;
+                await refreshDocuments();
+            } catch (err) {
+                errors.push(`${file.name} : ${err.message}`);
             }
-
-            if (!res.ok) {
-                const err = await res.json();
-                throw new Error(err.detail || "Erreur serveur");
-            }
-
-            const data = await res.json();
-            showProgress(`✅ ${data.message} — ${data.pages} pages, ${data.chunks} chunks`, "success", 100);
-
-            setTimeout(() => showChat(file.name, data.pages, data.chunks), 1200);
-
-        } catch (err) {
-            showProgress("❌ " + err.message, "error", 0);
         }
+        fileInput.value = "";
+        if (errors.length) showProgress(`❌ ${errors.join(" | ")}`, "error", 100);
+        else showProgress(`✅ ${done} document(s) enregistré(s)`, "success", 100);
     }
 
-    function sendUpload(formData) {
-        const key = sessionStorage.getItem("adminKey");
-        return fetch("/api/upload", {
-            method: "POST",
-            body: formData,
-            headers: key ? { "X-Admin-Key": key } : {},
-        });
+    // Requête protégée : demande la clé d'administration si le serveur la refuse.
+    async function adminFetch(url, options) {
+        const send = () => {
+            const key = sessionStorage.getItem("adminKey");
+            return fetch(url, { ...options, headers: key ? { "X-Admin-Key": key } : {} });
+        };
+        let res = await send();
+        if (res.status === 401) {
+            const key = prompt("Clé d'administration (ADMIN_API_KEY) :");
+            if (key) {
+                sessionStorage.setItem("adminKey", key.trim());
+                res = await send();
+            }
+            if (res.status === 401) sessionStorage.removeItem("adminKey");
+        }
+        return res;
+    }
+
+    async function refreshDocuments() {
+        let docs = [];
+        try {
+            const res = await fetch("/api/documents");
+            if (res.ok) docs = await res.json();
+        } catch (e) {}
+
+        const list = document.getElementById("doc-list");
+        list.replaceChildren(...docs.map((doc) => {
+            const row = document.createElement("div");
+            row.className = "doc-row";
+            const name = document.createElement("span");
+            name.className = "name";
+            name.textContent = doc.filename;
+            name.title = doc.filename;
+            const meta = document.createElement("span");
+            meta.className = "meta";
+            meta.textContent = `${doc.pages ? doc.pages + " p. • " : ""}${doc.chunks} chunks`;
+            const remove = document.createElement("button");
+            remove.textContent = "Supprimer";
+            remove.onclick = () => deleteDocument(doc);
+            row.append(name, meta, remove);
+            return row;
+        }));
+
+        const chunks = docs.reduce((total, d) => total + d.chunks, 0);
+        docBadge.style.display = docs.length ? "inline" : "none";
+        docBadge.textContent = `📄 ${docs.length} document(s) • ${chunks} chunks`;
+        document.getElementById("btn-chat").style.display = docs.length ? "block" : "none";
+        return docs;
+    }
+
+    async function deleteDocument(doc) {
+        if (!confirm(`Supprimer « ${doc.filename} » ?`)) return;
+        const res = await adminFetch(`/api/documents/${encodeURIComponent(doc.doc_id)}`, { method: "DELETE" });
+        if (!res.ok) showProgress("❌ " + ((await res.json()).detail || `Erreur ${res.status}`), "error", 0);
+        else showProgress(`✅ ${doc.filename} supprimé`, "success", 100);
+        await refreshDocuments();
     }
 
     function showProgress(text, cls, pct) {
@@ -372,23 +414,18 @@
     }
 
     // --- Screens ---
-    function showChat(filename, pages, chunks) {
+    function showChat() {
         uploadScreen.style.display = "none";
         chatScreen.style.display = "flex";
-        docBadge.style.display = "inline";
-        docBadge.textContent = `📄 ${filename || "Document"}${pages ? " • " + pages + " pages" : ""} • ${chunks} chunks`;
-
-        chat.innerHTML = "";
-        addMessage(`Document chargé avec succès ! Posez vos questions.`, "system");
+        if (!chat.childElementCount) addMessage("Documents chargés. Posez vos questions.", "system");
     }
 
     function showUpload() {
         uploadScreen.style.display = "flex";
         chatScreen.style.display = "none";
-        docBadge.style.display = "none";
         progressContainer.style.display = "none";
         progressFill.style.width = "0%";
-        fileInput.value = "";
+        refreshDocuments();
     }
 
     // --- Chat ---

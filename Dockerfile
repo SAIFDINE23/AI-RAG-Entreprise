@@ -54,6 +54,7 @@ WORKDIR /app
 
 # Copier le code source
 COPY api.py .
+COPY documents.py .
 COPY app.py .
 COPY app_demo.py .
 COPY ingest.py .
