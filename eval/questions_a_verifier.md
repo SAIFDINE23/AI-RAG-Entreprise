@@ -76,9 +76,9 @@ Réponse attendue : À moins de 100 mètres.
 
 ## Q08 (piege)
 
-**Quelle est la surface maximale d'une cellule d'entrepôt couvert (rubrique 1510) équipée d'une extinction automatique ?**
+**Pour un entrepôt couvert neuf (rubrique 1510), quelle est la surface maximale d'une cellule équipée d'une extinction automatique ?**
 
-Réponse attendue : 12 000 m² (et non 6 000 m², valeur du texte sur les polymères).
+Réponse attendue : 12 000 m² (règle générale ; les installations existantes sont limitées à 6 000 m² par les annexes IV à VI).
 
 - `arrete-2017-04-11-entrepots-1510.pdf`, page 36 : « 12 000 mètres carrés en présence de »
 
@@ -124,7 +124,17 @@ Réponse attendue : 10 mètres (20 mètres pour les habitations et les établiss
 
 - [ ] vérifié
 
-## Q13 (comparaison)
+## Q13 (piege)
+
+**Pour un entrepôt couvert existant soumis à enregistrement, quelle est la surface maximale d'une cellule équipée d'une extinction automatique ?**
+
+Réponse attendue : 6 000 m² (annexe V, et non les 12 000 m² de la règle générale).
+
+- `arrete-2017-04-11-entrepots-1510.pdf`, page 82, 89 : « 6 000 mètres carrés en présence d'un système d'extinction automatique d'incendie adapté à la nature des produits stockés. »
+
+- [ ] vérifié
+
+## Q14 (comparaison)
 
 **Compare la surface maximale des cellules sans extinction automatique entre les entrepôts couverts et les stockages de polymères.**
 
@@ -135,7 +145,7 @@ Réponse attendue : Identique : 3 000 m² dans les deux textes.
 
 - [ ] vérifié
 
-## Q14 (comparaison)
+## Q15 (comparaison)
 
 **Dans quels textes la surface utile des exutoires doit-elle être d'au moins 2 % de la superficie de chaque canton ?**
 
@@ -146,7 +156,7 @@ Réponse attendue : Au moins ceux sur les entrepôts couverts et sur les stockag
 
 - [ ] vérifié
 
-## Q15 (tableau)
+## Q16 (tableau)
 
 **Quelle est la valeur limite d'émission dans l'eau du plomb et de ses composés pour une usine de pâte à papier ?**
 
@@ -156,7 +166,7 @@ Réponse attendue : 50 µg/l si le rejet dépasse 2 g/j.
 
 - [ ] vérifié
 
-## Q16 (tableau)
+## Q17 (tableau)
 
 **Pour une usine de pâte à papier, quelle est la valeur limite d'émission du chrome et de ses composés dans l'eau ?**
 
@@ -166,7 +176,7 @@ Réponse attendue : 50 µg/l si le rejet dépasse 2 g/j (ligne située sur une p
 
 - [ ] vérifié
 
-## Q17 (tableau)
+## Q18 (tableau)
 
 **Quelle est la valeur limite d'émission dans l'eau du cadmium pour une usine de pâte à papier ?**
 
@@ -176,7 +186,7 @@ Réponse attendue : 25 µg/l.
 
 - [ ] vérifié
 
-## Q18 (hors_corpus)
+## Q19 (hors_corpus)
 
 **Quel est le montant de l'amende en cas de non-respect de ces arrêtés ?**
 
@@ -186,7 +196,7 @@ Réponse attendue : Les documents ne le disent pas.
 
 - [ ] vérifié
 
-## Q19 (hors_corpus)
+## Q20 (hors_corpus)
 
 **Combien coûte le contrôle périodique d'un entrepôt par un organisme agréé ?**
 
@@ -196,7 +206,7 @@ Réponse attendue : Les documents ne le disent pas.
 
 - [ ] vérifié
 
-## Q20 (hors_corpus)
+## Q21 (hors_corpus)
 
 **Quelles règles s'appliquent au stationnement des vélos des salariés d'un entrepôt ?**
 
