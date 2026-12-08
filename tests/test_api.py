@@ -251,17 +251,14 @@ class FakeStore:
             "metadatas": [{"source": f"doc{i % 3}.pdf"} for i in range(n)],
         }
 
-    def similarity_search(self, question, k):
-        return [f"extrait {i}" for i in range(k)]
-
-
 def test_small_index_is_sent_whole():
     chunks, scope = api.retrieve(FakeStore(api.FULL_CONTEXT_MAX_CHUNKS), "question")
     assert len(chunks) == api.FULL_CONTEXT_MAX_CHUNKS
     assert scope == api.FULL_SCOPE
 
 
-def test_large_index_is_searched_and_flagged_partial():
+def test_large_index_is_searched_and_flagged_partial(monkeypatch):
+    monkeypatch.setattr(api.retrieval, "search", lambda store, question, k, mode: ["extrait"] * k)
     chunks, scope = api.retrieve(FakeStore(api.FULL_CONTEXT_MAX_CHUNKS + 1), "question")
     assert len(chunks) == api.TOP_K
     assert scope == api.PARTIAL_SCOPE

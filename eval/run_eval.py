@@ -23,6 +23,7 @@ from langchain_core.embeddings import Embeddings  # noqa: E402
 
 import api  # noqa: E402
 import documents  # noqa: E402
+import retrieval  # noqa: E402
 
 EVAL = ROOT / "eval"
 CACHE_FILE = EVAL / ".cache" / "embeddings.json"
@@ -128,7 +129,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--nom", required=True, help="nom de la mesure, ex. baseline")
     parser.add_argument("--sans-reponses", action="store_true", help="ne mesurer que la recherche")
+    parser.add_argument("--recherche", choices=retrieval.MODES, default=api.SEARCH_MODE)
     args = parser.parse_args()
+    api.SEARCH_MODE = args.recherche
     load_dotenv(ROOT / ".env")
 
     questions = [json.loads(l) for l in (EVAL / "questions.jsonl").read_text(encoding="utf-8").splitlines()]
@@ -141,7 +144,7 @@ def main():
     chain = None if args.sans_reponses else api.build_chain(store)
     results = []
     for q in questions:
-        found = store.similarity_search(q["question"], k=DEPTH)
+        found = retrieval.search(store, q["question"], DEPTH, args.recherche)
         record = {"id": q["id"], "type": q["type"], "question": q["question"],
                   "rangs": retrieval_scores(found, q["preuves"])}
         expected = {p["document"] for p in q["preuves"]}
@@ -157,6 +160,7 @@ def main():
     answerable = [r for r in results if r["type"] != "hors_corpus"]
     ranks = [rank for r in answerable for rank in r["rangs"]]
     summary = {
+        "recherche": args.recherche,
         "extraits_transmis": api.TOP_K,
         f"rappel@{api.TOP_K}": mean(mean(x is not None and x <= api.TOP_K for x in r["rangs"]) for r in answerable),
         "rappel@5": mean(mean(x is not None and x <= 5 for x in r["rangs"]) for r in answerable),
@@ -182,7 +186,7 @@ def main():
     lines = [f"# Mesure « {args.nom} »", "", f"{len(results)} questions, {len(files)} documents.", "",
              "| Mesure | Valeur |", "|---|---|"]
     for key, value in summary.items():
-        shown = value if key in ("extraits_transmis", "latence_p95_s") else (
+        shown = value if key in ("recherche", "extraits_transmis", "latence_p95_s") else (
             f"{value:.2f}" if key == "mrr" else f"{value:.0%}")
         lines.append(f"| {key} | {shown} |")
     lines += ["", f"| Question | Type | Rang des preuves (— : absent des {DEPTH}) | Verdict |", "|---|---|---|---|"]
