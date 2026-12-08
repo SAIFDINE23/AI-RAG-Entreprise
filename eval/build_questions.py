@@ -34,7 +34,7 @@ def main():
         for key, name in DOCUMENTS.items()
     }
     records, errors = [], []
-    for number, (kind, question, answer, proofs) in enumerate(QUESTIONS, 1):
+    for number, (kind, question, answer, proofs, check) in enumerate(QUESTIONS, 1):
         found = []
         for key, phrase in proofs:
             matches = [n for n, text in enumerate(pages[key], 1) if normalize(phrase) in text]
@@ -43,7 +43,7 @@ def main():
                 continue
             found.append({"document": DOCUMENTS[key], "pages": matches, "phrase": phrase})
         records.append({"id": f"Q{number:02d}", "type": kind, "question": question,
-                        "reponse_attendue": answer, "preuves": found})
+                        "reponse_attendue": answer, "preuves": found, "verif": check})
     if errors:
         sys.exit("\n".join(errors))
 

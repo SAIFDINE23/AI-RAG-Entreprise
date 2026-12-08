@@ -39,3 +39,4 @@ Thumbs.db
 
 # PDF documents (optional — remove if you want to track them)
 *.pdf
+eval/.cache/
