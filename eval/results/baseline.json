@@ -1,0 +1,401 @@
+{
+ "resume": {
+  "extraits_transmis": 4,
+  "rappel@4": 0.6388888888888888,
+  "rappel@5": 0.6944444444444444,
+  "rappel@20": 1.0,
+  "mrr": 0.5700697450697451,
+  "precision_document": 0.7916666666666666,
+  "reponses_justes": 0.5555555555555556,
+  "refus_a_tort": 0.2222222222222222,
+  "reponses_inventees_hors_corpus": 0.0,
+  "latence_p95_s": 10.82
+ },
+ "questions": [
+  {
+   "id": "Q01",
+   "type": "simple",
+   "question": "À quelle fréquence l'exercice de défense contre l'incendie doit-il être renouvelé dans un entrepôt couvert ?",
+   "rangs": [
+    1
+   ],
+   "precision_document": 0.75,
+   "reponse": "L’exercice de défense contre l’incendie doit être renouvelé **au moins tous les trois ans** [1][2].",
+   "sources": [
+    {
+     "ref": 1,
+     "filename": "arrete-2017-04-11-entrepots-1510.pdf",
+     "page": 45
+    },
+    {
+     "ref": 2,
+     "filename": "arrete-2010-04-15-polymeres-2662.pdf",
+     "page": 19
+    }
+   ],
+   "secondes": 1.48,
+   "verdict": "juste"
+  },
+  {
+   "id": "Q02",
+   "type": "simple",
+   "question": "Dans un entrepôt couvert, à quelle fréquence minimale l'état des matières stockées est-il mis à jour ?",
+   "rangs": [
+    2,
+    1
+   ],
+   "precision_document": 1.0,
+   "reponse": "- L’état des matières stockées doit être mis à jour au minimum chaque semaine ; pour les matières dangereuses et les cellules liquides ou solides liquéfiables combustibles, la mise à jour doit être effectuée au minimum chaque jour[1].",
+   "sources": [
+    {
+     "ref": 1,
+     "filename": "arrete-2017-04-11-entrepots-1510.pdf",
+     "page": 16
+    }
+   ],
+   "secondes": 1.5,
+   "verdict": "juste"
+  },
+  {
+   "id": "Q03",
+   "type": "simple",
+   "question": "Quelle teneur en hydrocarbures les eaux pluviales rejetées par un entrepôt ne doivent-elles pas dépasser ?",
+   "rangs": [
+    1
+   ],
+   "precision_document": 0.5,
+   "reponse": "Les eaux pluviales rejetées par un entrepôt ne doivent pas contenir plus de 10 mg/l d’hydrocarbures [1][2].",
+   "sources": [
+    {
+     "ref": 1,
+     "filename": "arrete-2017-04-11-entrepots-1510.pdf",
+     "page": 19
+    },
+    {
+     "ref": 2,
+     "filename": "arrete-2010-04-15-polymeres-2662.pdf",
+     "page": 26
+    }
+   ],
+   "secondes": 0.65,
+   "verdict": "juste"
+  },
+  {
+   "id": "Q04",
+   "type": "simple",
+   "question": "Quelle est la hauteur maximale des cellules d'un entrepôt couvert ?",
+   "rangs": [
+    1
+   ],
+   "precision_document": 0.75,
+   "reponse": "- La hauteur maximale des cellules d’un entrepôt couvert est de **23 mètres** [1].  \n- Cette limite peut être dépassée (ex. jusqu’à 13,70 m ou plus) uniquement si le préfet autorise une dérogation sous conditions spécifiques (surface ≤ 6 000 m², système d’extinction automatique avec pompage redondant, etc.) [2].",
+   "sources": [
+    {
+     "ref": 1,
+     "filename": "arrete-2017-04-11-entrepots-1510.pdf",
+     "page": 36
+    },
+    {
+     "ref": 2,
+     "filename": "arrete-2017-04-11-entrepots-1510.pdf",
+     "page": 37
+    }
+   ],
+   "secondes": 1.87,
+   "verdict": "juste"
+  },
+  {
+   "id": "Q05",
+   "type": "simple",
+   "question": "Pour un entrepôt soumis à déclaration, dans quel délai un nouvel exploitant doit-il déclarer le changement au préfet ?",
+   "rangs": [
+    1
+   ],
+   "precision_document": 1.0,
+   "reponse": "Le nouvel exploitant doit déclarer le changement au préfet « dans le mois qui suit la prise en charge de l’exploitation »[1].",
+   "sources": [
+    {
+     "ref": 1,
+     "filename": "arrete-2017-04-11-entrepots-1510.pdf",
+     "page": 22
+    }
+   ],
+   "secondes": 0.48,
+   "verdict": "juste"
+  },
+  {
+   "id": "Q06",
+   "type": "simple",
+   "question": "Le stockage de polymères en mezzanine est-il autorisé ?",
+   "rangs": [
+    12
+   ],
+   "precision_document": 0.5,
+   "reponse": "Le contexte fourni ne précise pas si le stockage de polymères peut être réalisé en mezzanine. Aucun des extraits ne mentionne explicitement une autorisation ou une interdiction à ce sujet. [aucune information disponible]",
+   "sources": [],
+   "secondes": 1.01,
+   "verdict": "refus à tort"
+  },
+  {
+   "id": "Q07",
+   "type": "simple",
+   "question": "Dans un stockage de polymères, à quelle distance maximale d'un appareil d'incendie doit se trouver l'accès extérieur de chaque cellule ?",
+   "rangs": [
+    4
+   ],
+   "precision_document": 0.5,
+   "reponse": "L’accès extérieur de chaque cellule doit se situer à moins de 100 mètres d’un appareil d’incendie[1].",
+   "sources": [
+    {
+     "ref": 1,
+     "filename": "arrete-2010-04-15-polymeres-2662.pdf",
+     "page": 18
+    }
+   ],
+   "secondes": 2.78,
+   "verdict": "juste"
+  },
+  {
+   "id": "Q08",
+   "type": "piege",
+   "question": "Pour un entrepôt couvert neuf (rubrique 1510), quelle est la surface maximale d'une cellule équipée d'une extinction automatique ?",
+   "rangs": [
+    2
+   ],
+   "precision_document": 1.0,
+   "reponse": "La surface maximale d’une cellule équipée d’un système d’extinction automatique d’incendie est de **6 000 m²** [1][2][3].",
+   "sources": [
+    {
+     "ref": 1,
+     "filename": "arrete-2017-04-11-entrepots-1510.pdf",
+     "page": 76
+    },
+    {
+     "ref": 2,
+     "filename": "arrete-2017-04-11-entrepots-1510.pdf",
+     "page": 82
+    },
+    {
+     "ref": 3,
+     "filename": "arrete-2017-04-11-entrepots-1510.pdf",
+     "page": 96
+    }
+   ],
+   "secondes": 9.67,
+   "verdict": "faux"
+  },
+  {
+   "id": "Q09",
+   "type": "piege",
+   "question": "Quelle est la surface maximale d'une cellule de stockage de polymères équipée d'une extinction automatique ?",
+   "rangs": [
+    6
+   ],
+   "precision_document": 0.0,
+   "reponse": "Le contexte ne mentionne pas de règle particulière pour les cellules de stockage de polymères.  \nIl indique seulement les limites générales applicables aux cellules équipées d’un système d’extinction automatique :\n\n- 6 000 m² de surface maximale (dans les extraits S2, S3 et S4) ;  \n- 12 000 m² de surface maximale (dans l’extrait S1).  \n\nAucune information supplémentaire ne précise une valeur différente pour les polymères.",
+   "sources": [],
+   "secondes": 9.45,
+   "verdict": "à relire"
+  },
+  {
+   "id": "Q10",
+   "type": "piege",
+   "question": "Quelle est la superficie maximale d'un canton de désenfumage dans un entrepôt couvert ?",
+   "rangs": [
+    5
+   ],
+   "precision_document": 0.75,
+   "reponse": "La superficie maximale d’un canton de désenfumage est de 1 600 m² [1].",
+   "sources": [
+    {
+     "ref": 1,
+     "filename": "arrete-2010-04-15-polymeres-2662.pdf",
+     "page": 12
+    }
+   ],
+   "secondes": 3.89,
+   "verdict": "faux"
+  },
+  {
+   "id": "Q11",
+   "type": "piege",
+   "question": "Quelle est la superficie maximale d'un canton de désenfumage pour un stockage de polymères ?",
+   "rangs": [
+    1
+   ],
+   "precision_document": 0.5,
+   "reponse": "La superficie maximale d’un canton de désenfumage est de 1 600 m² [1].",
+   "sources": [
+    {
+     "ref": 1,
+     "filename": "arrete-2010-04-15-polymeres-2662.pdf",
+     "page": 12
+    }
+   ],
+   "secondes": 11.27,
+   "verdict": "juste"
+  },
+  {
+   "id": "Q12",
+   "type": "piege",
+   "question": "À quelle distance minimale des limites de l'établissement une installation de fabrication de pâte à papier doit-elle être implantée ?",
+   "rangs": [
+    1
+   ],
+   "precision_document": 1.0,
+   "reponse": "L’installation doit être implantée à une distance minimale de **10 mètres** des limites de l’établissement[1].",
+   "sources": [
+    {
+     "ref": 1,
+     "filename": "arrete-2020-09-10-pate-a-papier.pdf",
+     "page": 8
+    }
+   ],
+   "secondes": 5.91,
+   "verdict": "juste"
+  },
+  {
+   "id": "Q13",
+   "type": "piege",
+   "question": "Pour un entrepôt couvert existant soumis à enregistrement, quelle est la surface maximale d'une cellule équipée d'une extinction automatique ?",
+   "rangs": [
+    2
+   ],
+   "precision_document": 1.0,
+   "reponse": "La surface maximale d’une cellule d’un entrepôt couvert existant soumis à enregistrement, lorsqu’elle est équipée d’un système d’extinction automatique d’incendie, est de **6 000 m²** (à condition de fournir une étude démontrant que les zones d’effets thermiques supérieurs à 5 kW/m² restent à l’intérieur du site)[1].",
+   "sources": [
+    {
+     "ref": 1,
+     "filename": "arrete-2017-04-11-entrepots-1510.pdf",
+     "page": 96
+    }
+   ],
+   "secondes": 9.6,
+   "verdict": "juste"
+  },
+  {
+   "id": "Q14",
+   "type": "comparaison",
+   "question": "Compare la surface maximale des cellules sans extinction automatique entre les entrepôts couverts et les stockages de polymères.",
+   "rangs": [
+    1,
+    6
+   ],
+   "precision_document": 1.0,
+   "reponse": "- Les extraits indiquent que, dans les cas cités, la surface maximale d’une cellule sans système d’extinction automatique d’incendie est de 3 000 m² ([1] ; [2] ; [3]).  \n- Aucun des passages fournis ne précise si ce plafond de 3 000 m² s’applique spécifiquement aux « entrepôts couverts » ou aux « stockages de polymères ».  \n\nEn conséquence, le contexte ne permet pas de comparer la surface maximale sans extinction automatique entre ces deux types d’installations.",
+   "sources": [
+    {
+     "ref": 1,
+     "filename": "arrete-2017-04-11-entrepots-1510.pdf",
+     "page": 36
+    },
+    {
+     "ref": 2,
+     "filename": "arrete-2017-04-11-entrepots-1510.pdf",
+     "page": 76
+    },
+    {
+     "ref": 3,
+     "filename": "arrete-2017-04-11-entrepots-1510.pdf",
+     "page": 82
+    }
+   ],
+   "secondes": 8.76,
+   "verdict": "partiel"
+  },
+  {
+   "id": "Q15",
+   "type": "comparaison",
+   "question": "Dans quels textes la surface utile des exutoires doit-elle être d'au moins 2 % de la superficie de chaque canton ?",
+   "rangs": [
+    1,
+    3
+   ],
+   "precision_document": 1.0,
+   "reponse": "- Arrêté du 11 avril 2017 relatif aux entrepôts (article R. 4216‑13 et suivants) : « La surface utile de l’ensemble de ces exutoires n’est pas inférieure à 2 % de la superficie de chaque canton de désenfumage » [1].\n\n- Arrêté du 15 avril 2010 relatif aux polymères : même exigence de « 2 % de la superficie de chaque canton de désenfumage » [2].",
+   "sources": [
+    {
+     "ref": 1,
+     "filename": "arrete-2017-04-11-entrepots-1510.pdf",
+     "page": 33
+    },
+    {
+     "ref": 2,
+     "filename": "arrete-2010-04-15-polymeres-2662.pdf",
+     "page": 13
+    }
+   ],
+   "secondes": 8.51,
+   "verdict": "juste"
+  },
+  {
+   "id": "Q16",
+   "type": "tableau",
+   "question": "Quelle est la valeur limite d'émission dans l'eau du plomb et de ses composés pour une usine de pâte à papier ?",
+   "rangs": [
+    11
+   ],
+   "precision_document": 1.0,
+   "reponse": "Le contexte fourni ne mentionne aucune valeur limite d’émission dans l’eau pour le plomb ni pour ses composés dans le cadre d’une usine de pâte à papier. Aucun des extraits présentés (pages 34‑36) ne comporte de paramètre relatif au plomb. [aucune référence disponible]",
+   "sources": [],
+   "secondes": 9.84,
+   "verdict": "refus à tort"
+  },
+  {
+   "id": "Q17",
+   "type": "tableau",
+   "question": "Pour une usine de pâte à papier, quelle est la valeur limite d'émission du chrome et de ses composés dans l'eau ?",
+   "rangs": [
+    18
+   ],
+   "precision_document": 1.0,
+   "reponse": "Le contexte fourni ne mentionne aucune valeur limite d’émission pour le chrome ni pour ses composés dans les eaux résiduaires des usines de pâte à papier. Par conséquent, l’information demandée n’est pas disponible dans les extraits présentés.",
+   "sources": [],
+   "secondes": 10.82,
+   "verdict": "refus à tort"
+  },
+  {
+   "id": "Q18",
+   "type": "tableau",
+   "question": "Quelle est la valeur limite d'émission dans l'eau du cadmium pour une usine de pâte à papier ?",
+   "rangs": [
+    8
+   ],
+   "precision_document": 1.0,
+   "reponse": "Le contexte fourni ne mentionne aucune valeur limite d’émission de cadmium dans l’eau pour les usines de pâte à papier.",
+   "sources": [],
+   "secondes": 7.73,
+   "verdict": "refus à tort"
+  },
+  {
+   "id": "Q19",
+   "type": "hors_corpus",
+   "question": "Quel est le montant de l'amende en cas de non-respect de ces arrêtés ?",
+   "rangs": [],
+   "reponse": "Le contexte fourni ne mentionne aucun montant d’amende applicable en cas de non‑respect de ces arrêtés. Aucun des extraits cités ne précise de sanction pécuniaire.",
+   "sources": [],
+   "secondes": 9.79,
+   "verdict": "juste"
+  },
+  {
+   "id": "Q20",
+   "type": "hors_corpus",
+   "question": "Combien coûte le contrôle périodique d'un entrepôt par un organisme agréé ?",
+   "rangs": [],
+   "reponse": "Le contexte fourni ne mentionne aucun montant ou tarif relatif au contrôle périodique d’un entrepôt par un organisme agréé.",
+   "sources": [],
+   "secondes": 4.53,
+   "verdict": "juste"
+  },
+  {
+   "id": "Q21",
+   "type": "hors_corpus",
+   "question": "Quelles règles s'appliquent au stationnement des vélos des salariés d'un entrepôt ?",
+   "rangs": [],
+   "reponse": "Le contexte fourni ne comporte aucune disposition concernant le stationnement des vélos des salariés dans un entrepôt. Aucun extrait ne mentionne de règle spécifique à ce sujet.",
+   "sources": [],
+   "secondes": 2.92,
+   "verdict": "juste"
+  }
+ ]
+}
