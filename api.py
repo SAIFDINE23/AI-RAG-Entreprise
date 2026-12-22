@@ -19,6 +19,7 @@ from langchain_core.documents import Document
 from langchain_core.output_parsers import StrOutputParser
 
 import documents
+import reranker
 import retrieval
 
 logging.basicConfig(level=logging.INFO)
@@ -33,6 +34,7 @@ LLM_MODEL = "openai/gpt-oss-120b"
 MAX_UPLOAD_BYTES = 20 * 1024 * 1024
 TOP_K = 4
 SEARCH_MODE = "hybride"  # voir retrieval.MODES
+RERANK = True  # reclasser les candidats avec un second modèle (voir reranker.py)
 # Jusqu'à cette taille d'index, le modèle reçoit tout : aucun passage ne peut être oublié.
 FULL_CONTEXT_MAX_CHUNKS = 20
 
@@ -100,7 +102,10 @@ def retrieve(vectorstore, question):
         chunks = [Document(page_content=t, metadata=m) for t, m in zip(data["documents"], data["metadatas"])]
         chunks.sort(key=lambda d: d.metadata.get("source", ""))
         return chunks, FULL_SCOPE
-    return retrieval.search(vectorstore, question, TOP_K, SEARCH_MODE), PARTIAL_SCOPE
+    rerank = RERANK and reranker.available()
+    if RERANK and not rerank:
+        logging.getLogger(__name__).warning("Modèle de reclassement absent de %s", reranker.MODEL_DIR)
+    return retrieval.search(vectorstore, question, TOP_K, SEARCH_MODE, rerank), PARTIAL_SCOPE
 
 
 def build_chain(vectorstore):

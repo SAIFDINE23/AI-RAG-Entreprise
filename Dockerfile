@@ -27,6 +27,10 @@ RUN python -m venv /opt/venv && \
     /opt/venv/bin/pip install --no-cache-dir --upgrade pip && \
     /opt/venv/bin/pip install --no-cache-dir -r requirements.lock
 
+# Modèle de reclassement, figé à une révision précise : aucun téléchargement au démarrage
+COPY download_models.py .
+RUN /opt/venv/bin/python download_models.py /opt/models/reranker
+
 
 # --- Stage 2 : Image finale minimale ---
 FROM python:3.12-slim AS runtime
@@ -43,6 +47,7 @@ RUN groupadd --gid 1000 appgroup && \
 
 # Copier le venv depuis le builder
 COPY --from=builder /opt/venv /opt/venv
+COPY --from=builder /opt/models /opt/models
 
 # S'assurer que le venv est dans le PATH
 ENV PATH="/opt/venv/bin:$PATH" \
@@ -56,6 +61,7 @@ WORKDIR /app
 COPY api.py .
 COPY documents.py .
 COPY retrieval.py .
+COPY reranker.py .
 COPY app.py .
 COPY app_demo.py .
 COPY ingest.py .

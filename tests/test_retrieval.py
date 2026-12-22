@@ -1,8 +1,10 @@
 """Recherche par mots exacts et fusion avec la recherche vectorielle."""
+import pytest
 from langchain_core.documents import Document
 from langchain_core.embeddings import DeterministicFakeEmbedding
 
 import documents
+import reranker
 import retrieval
 
 
@@ -49,3 +51,25 @@ def test_fusion_favorise_un_extrait_bien_classe_des_deux_cotes():
 def test_recherche_hybride_inclut_le_mot_exact(tmp_path):
     store = make_store(tmp_path, TEXTS)
     assert "c0" in ids(retrieval.search(store, "chrome", 2))
+
+
+def test_reclassement_relit_tous_les_candidats_et_les_reordonne(tmp_path, monkeypatch):
+    store = make_store(tmp_path, TEXTS)
+    seen = []
+
+    def fake_score(question, texts):
+        seen.extend(texts)
+        return [1.0 if "Rien" in t else 0.0 for t in texts]
+
+    monkeypatch.setattr(retrieval.reranker, "score", fake_score)
+    assert ids(retrieval.search(store, "chrome", 1, "hybride", rerank=True)) == ["c3"]
+    assert sorted(seen) == sorted(TEXTS)  # chaque candidat une seule fois
+
+
+@pytest.mark.skipif(not reranker.available(), reason="modèle de reclassement absent")
+def test_modele_de_reclassement_comprend_le_francais():
+    good, bad = reranker.score(
+        "Quelle est la hauteur maximale de stockage ?",
+        ["La hauteur des stockages ne dépasse pas huit mètres.", "Le registre est tenu à la disposition de l'inspection."],
+    )
+    assert good > bad

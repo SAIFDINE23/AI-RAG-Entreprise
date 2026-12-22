@@ -1,0 +1,219 @@
+{
+ "resume": {
+  "recherche": "vecteur",
+  "rerank": "oui",
+  "extraits_transmis": 4,
+  "rappel@4": 0.7777777777777778,
+  "rappel@5": 0.8888888888888888,
+  "rappel@20": 1.0,
+  "mrr": 0.5944444444444444,
+  "precision_document": 0.7777777777777778,
+  "latence_recherche_p95_s": 10.765
+ },
+ "questions": [
+  {
+   "id": "Q01",
+   "type": "simple",
+   "question": "À quelle fréquence l'exercice de défense contre l'incendie doit-il être renouvelé dans un entrepôt couvert ?",
+   "rangs": [
+    2
+   ],
+   "recherche_s": 5.49,
+   "precision_document": 0.75
+  },
+  {
+   "id": "Q02",
+   "type": "simple",
+   "question": "Dans un entrepôt couvert, à quelle fréquence minimale l'état des matières stockées est-il mis à jour ?",
+   "rangs": [
+    2,
+    1
+   ],
+   "recherche_s": 4.405,
+   "precision_document": 1.0
+  },
+  {
+   "id": "Q03",
+   "type": "simple",
+   "question": "Quelle teneur en hydrocarbures les eaux pluviales rejetées par un entrepôt ne doivent-elles pas dépasser ?",
+   "rangs": [
+    1
+   ],
+   "recherche_s": 5.321,
+   "precision_document": 0.5
+  },
+  {
+   "id": "Q04",
+   "type": "simple",
+   "question": "Quelle est la hauteur maximale des cellules d'un entrepôt couvert ?",
+   "rangs": [
+    3
+   ],
+   "recherche_s": 4.512,
+   "precision_document": 0.75
+  },
+  {
+   "id": "Q05",
+   "type": "simple",
+   "question": "Pour un entrepôt soumis à déclaration, dans quel délai un nouvel exploitant doit-il déclarer le changement au préfet ?",
+   "rangs": [
+    1
+   ],
+   "recherche_s": 7.493,
+   "precision_document": 1.0
+  },
+  {
+   "id": "Q06",
+   "type": "simple",
+   "question": "Le stockage de polymères en mezzanine est-il autorisé ?",
+   "rangs": [
+    2
+   ],
+   "recherche_s": 4.27,
+   "precision_document": 0.75
+  },
+  {
+   "id": "Q07",
+   "type": "simple",
+   "question": "Dans un stockage de polymères, à quelle distance maximale d'un appareil d'incendie doit se trouver l'accès extérieur de chaque cellule ?",
+   "rangs": [
+    1
+   ],
+   "recherche_s": 10.765,
+   "precision_document": 0.5
+  },
+  {
+   "id": "Q08",
+   "type": "piege",
+   "question": "Pour un entrepôt couvert neuf (rubrique 1510), quelle est la surface maximale d'une cellule équipée d'une extinction automatique ?",
+   "rangs": [
+    5
+   ],
+   "recherche_s": 6.229,
+   "precision_document": 0.75
+  },
+  {
+   "id": "Q09",
+   "type": "piege",
+   "question": "Quelle est la surface maximale d'une cellule de stockage de polymères équipée d'une extinction automatique ?",
+   "rangs": [
+    2
+   ],
+   "recherche_s": 5.219,
+   "precision_document": 0.25
+  },
+  {
+   "id": "Q10",
+   "type": "piege",
+   "question": "Quelle est la superficie maximale d'un canton de désenfumage dans un entrepôt couvert ?",
+   "rangs": [
+    3
+   ],
+   "recherche_s": 4.367,
+   "precision_document": 0.75
+  },
+  {
+   "id": "Q11",
+   "type": "piege",
+   "question": "Quelle est la superficie maximale d'un canton de désenfumage pour un stockage de polymères ?",
+   "rangs": [
+    3
+   ],
+   "recherche_s": 4.862,
+   "precision_document": 0.5
+  },
+  {
+   "id": "Q12",
+   "type": "piege",
+   "question": "À quelle distance minimale des limites de l'établissement une installation de fabrication de pâte à papier doit-elle être implantée ?",
+   "rangs": [
+    1
+   ],
+   "recherche_s": 5.533,
+   "precision_document": 0.5
+  },
+  {
+   "id": "Q13",
+   "type": "piege",
+   "question": "Pour un entrepôt couvert existant soumis à enregistrement, quelle est la surface maximale d'une cellule équipée d'une extinction automatique ?",
+   "rangs": [
+    1
+   ],
+   "recherche_s": 6.459,
+   "precision_document": 1.0
+  },
+  {
+   "id": "Q14",
+   "type": "comparaison",
+   "question": "Compare la surface maximale des cellules sans extinction automatique entre les entrepôts couverts et les stockages de polymères.",
+   "rangs": [
+    1,
+    3
+   ],
+   "recherche_s": 10.853,
+   "precision_document": 1.0
+  },
+  {
+   "id": "Q15",
+   "type": "comparaison",
+   "question": "Dans quels textes la surface utile des exutoires doit-elle être d'au moins 2 % de la superficie de chaque canton ?",
+   "rangs": [
+    1,
+    2
+   ],
+   "recherche_s": 8.063,
+   "precision_document": 1.0
+  },
+  {
+   "id": "Q16",
+   "type": "tableau",
+   "question": "Quelle est la valeur limite d'émission dans l'eau du plomb et de ses composés pour une usine de pâte à papier ?",
+   "rangs": [
+    5
+   ],
+   "recherche_s": 6.156,
+   "precision_document": 1.0
+  },
+  {
+   "id": "Q17",
+   "type": "tableau",
+   "question": "Pour une usine de pâte à papier, quelle est la valeur limite d'émission du chrome et de ses composés dans l'eau ?",
+   "rangs": [
+    12
+   ],
+   "recherche_s": 6.353,
+   "precision_document": 1.0
+  },
+  {
+   "id": "Q18",
+   "type": "tableau",
+   "question": "Quelle est la valeur limite d'émission dans l'eau du cadmium pour une usine de pâte à papier ?",
+   "rangs": [
+    6
+   ],
+   "recherche_s": 4.671,
+   "precision_document": 1.0
+  },
+  {
+   "id": "Q19",
+   "type": "hors_corpus",
+   "question": "Quel est le montant de l'amende en cas de non-respect de ces arrêtés ?",
+   "rangs": [],
+   "recherche_s": 3.42
+  },
+  {
+   "id": "Q20",
+   "type": "hors_corpus",
+   "question": "Combien coûte le contrôle périodique d'un entrepôt par un organisme agréé ?",
+   "rangs": [],
+   "recherche_s": 4.272
+  },
+  {
+   "id": "Q21",
+   "type": "hors_corpus",
+   "question": "Quelles règles s'appliquent au stationnement des vélos des salariés d'un entrepôt ?",
+   "rangs": [],
+   "recherche_s": 4.905
+  }
+ ]
+}

@@ -1,4 +1,5 @@
-"""Recherche des extraits : vectorielle (le sens), BM25 (les mots exacts), ou les deux.
+"""Recherche des extraits : vectorielle (le sens), BM25 (les mots exacts), ou les deux,
+puis reclassement facultatif des candidats (voir reranker.py).
 
 L'index BM25 est construit à partir de la collection Chroma, qui reste la seule
 source de vérité : il est reconstruit dès qu'un document est ajouté, remplacé,
@@ -11,8 +12,11 @@ import unicodedata
 from langchain_core.documents import Document
 from rank_bm25 import BM25Okapi
 
+import reranker
+
 MODES = ("vecteur", "bm25", "hybride")
 CANDIDATES = 20  # extraits demandés à chaque recherche avant fusion
+RERANK_POOL = 20  # candidats relus par le second modèle (le temps croît avec ce nombre)
 RRF_K = 60  # valeur usuelle de la fusion par rangs (Reciprocal Rank Fusion)
 
 STOPWORDS = frozenset("""
@@ -78,12 +82,18 @@ def fuse(rankings, k: int) -> list[Document]:
     return [chunks[key] for key in sorted(scores, key=scores.get, reverse=True)[:k]]
 
 
-def search(store, question: str, k: int, mode: str = "hybride") -> list[Document]:
-    if mode == "vecteur":
-        return store.similarity_search(question, k=k)
-    if mode == "bm25":
-        return bm25_search(store, question, k)
-    if mode != "hybride":
+def search(store, question: str, k: int, mode: str = "hybride", rerank: bool = False) -> list[Document]:
+    if mode not in MODES:
         raise ValueError(f"Mode de recherche inconnu : {mode}")
-    depth = max(k, CANDIDATES)
-    return fuse([store.similarity_search(question, k=depth), bm25_search(store, question, depth)], k)
+    depth = max(k, CANDIDATES) if rerank or mode == "hybride" else k
+    rankings = []
+    if mode != "bm25":
+        rankings.append(store.similarity_search(question, k=depth))
+    if mode != "vecteur":
+        rankings.append(bm25_search(store, question, depth))
+    if not rerank:
+        return fuse(rankings, k) if mode == "hybride" else rankings[0]
+    candidates = fuse(rankings, RERANK_POOL)
+    scores = reranker.score(question, [c.page_content for c in candidates])
+    order = sorted(range(len(candidates)), key=lambda i: scores[i], reverse=True)
+    return [candidates[i] for i in order[:k]]

@@ -258,7 +258,7 @@ def test_small_index_is_sent_whole():
 
 
 def test_large_index_is_searched_and_flagged_partial(monkeypatch):
-    monkeypatch.setattr(api.retrieval, "search", lambda store, question, k, mode: ["extrait"] * k)
+    monkeypatch.setattr(api.retrieval, "search", lambda store, question, k, mode, rerank: ["extrait"] * k)
     chunks, scope = api.retrieve(FakeStore(api.FULL_CONTEXT_MAX_CHUNKS + 1), "question")
     assert len(chunks) == api.TOP_K
     assert scope == api.PARTIAL_SCOPE

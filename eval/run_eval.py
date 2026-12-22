@@ -23,6 +23,7 @@ from langchain_core.embeddings import Embeddings  # noqa: E402
 
 import api  # noqa: E402
 import documents  # noqa: E402
+import reranker  # noqa: E402
 import retrieval  # noqa: E402
 
 EVAL = ROOT / "eval"
@@ -125,13 +126,22 @@ def mean(values):
     return sum(values) / len(values) if values else 0.0
 
 
+def p95(values):
+    values = sorted(values)
+    return values[max(0, -(-95 * len(values) // 100) - 1)]
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--nom", required=True, help="nom de la mesure, ex. baseline")
     parser.add_argument("--sans-reponses", action="store_true", help="ne mesurer que la recherche")
     parser.add_argument("--recherche", choices=retrieval.MODES, default=api.SEARCH_MODE)
+    parser.add_argument("--rerank", choices=("oui", "non"), default="oui" if api.RERANK else "non")
     args = parser.parse_args()
     api.SEARCH_MODE = args.recherche
+    api.RERANK = args.rerank == "oui"
+    if api.RERANK and not reranker.available():
+        sys.exit(f"Modèle de reclassement absent de {reranker.MODEL_DIR}")
     load_dotenv(ROOT / ".env")
 
     questions = [json.loads(l) for l in (EVAL / "questions.jsonl").read_text(encoding="utf-8").splitlines()]
@@ -142,11 +152,17 @@ def main():
         print(f"indexé : {name} ({info['chunks']} extraits)", flush=True)
 
     chain = None if args.sans_reponses else api.build_chain(store)
+    if api.RERANK:
+        reranker.score("préchauffage", ["préchauffage"])  # le chargement ne compte pas dans la latence
     results = []
     for q in questions:
-        found = retrieval.search(store, q["question"], DEPTH, args.recherche)
+        store.embeddings.embed_query(q["question"])  # vecteur mis en cache avant de chronométrer
+        start = time.perf_counter()
+        retrieval.search(store, q["question"], api.TOP_K, args.recherche, api.RERANK)
+        search_seconds = time.perf_counter() - start
+        found = retrieval.search(store, q["question"], DEPTH, args.recherche, api.RERANK)
         record = {"id": q["id"], "type": q["type"], "question": q["question"],
-                  "rangs": retrieval_scores(found, q["preuves"])}
+                  "rangs": retrieval_scores(found, q["preuves"]), "recherche_s": round(search_seconds, 3)}
         expected = {p["document"] for p in q["preuves"]}
         if expected:
             record["precision_document"] = mean(c.metadata["source"] in expected for c in found[:api.TOP_K])
@@ -161,21 +177,22 @@ def main():
     ranks = [rank for r in answerable for rank in r["rangs"]]
     summary = {
         "recherche": args.recherche,
+        "rerank": args.rerank,
         "extraits_transmis": api.TOP_K,
         f"rappel@{api.TOP_K}": mean(mean(x is not None and x <= api.TOP_K for x in r["rangs"]) for r in answerable),
         "rappel@5": mean(mean(x is not None and x <= 5 for x in r["rangs"]) for r in answerable),
         f"rappel@{DEPTH}": mean(mean(x is not None for x in r["rangs"]) for r in answerable),
         "mrr": mean(1 / x if x else 0 for x in ranks),
         "precision_document": mean(r["precision_document"] for r in answerable),
+        "latence_recherche_p95_s": p95(r["recherche_s"] for r in results),
     }
     if chain:
         outside = [r for r in results if r["type"] == "hors_corpus"]
-        times = sorted(r["secondes"] for r in results)
         summary.update({
             "reponses_justes": mean(r["verdict"] == "juste" for r in answerable),
             "refus_a_tort": mean(r["verdict"] == "refus à tort" for r in answerable),
             "reponses_inventees_hors_corpus": mean(r["verdict"] == "inventé" for r in outside),
-            "latence_p95_s": times[max(0, -(-95 * len(times) // 100) - 1)],
+            "latence_p95_s": p95(r["secondes"] for r in results),
         })
 
     out = EVAL / "results"
@@ -186,7 +203,7 @@ def main():
     lines = [f"# Mesure « {args.nom} »", "", f"{len(results)} questions, {len(files)} documents.", "",
              "| Mesure | Valeur |", "|---|---|"]
     for key, value in summary.items():
-        shown = value if key in ("recherche", "extraits_transmis", "latence_p95_s") else (
+        shown = value if key in ("recherche", "rerank", "extraits_transmis") or key.startswith("latence") else (
             f"{value:.2f}" if key == "mrr" else f"{value:.0%}")
         lines.append(f"| {key} | {shown} |")
     lines += ["", f"| Question | Type | Rang des preuves (— : absent des {DEPTH}) | Verdict |", "|---|---|---|---|"]
