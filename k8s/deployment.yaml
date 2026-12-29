@@ -6,7 +6,7 @@
 #   - allowPrivilegeEscalation: false
 #   - capabilities: drop ALL
 #   - readOnlyRootFilesystem: true
-#   - emptyDir pour /tmp, /app/uploads, /app/chroma_db
+#   - emptyDir pour /tmp ; volumes persistants (PVC) pour /app/uploads et /app/chroma_db
 #   - Resource limits CPU & mémoire
 #   - Liveness & Readiness probes
 # ============================================================
@@ -22,6 +22,9 @@ metadata:
 spec:
   replicas: 1
   revisionHistoryLimit: 3
+  # Un seul pod à la fois : un volume ReadWriteOnce ne peut pas être monté par l'ancien et le nouveau pod.
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app.kubernetes.io/name: rag-assistant
@@ -79,12 +82,13 @@ spec:
           # Resource Limits & Requests
           # ------------------------------------------------
           resources:
+            # Le modèle de reclassement occupe ~550 Mo : 1 Gi ne suffit pas.
             requests:
-              cpu: "250m"
-              memory: "512Mi"
-            limits:
-              cpu: "1000m"
+              cpu: "500m"
               memory: "1Gi"
+            limits:
+              cpu: "2000m"
+              memory: "2Gi"
 
           # ------------------------------------------------
           # Probes — Health Checks
@@ -131,14 +135,12 @@ spec:
           emptyDir:
             sizeLimit: 256Mi
 
-        # /app/uploads — persistant via PVC si nécessaire,
-        # emptyDir pour le dev/test
+        # /app/uploads — PDF uploadés (persistant, voir pvc.yaml)
         - name: uploads-volume
-          emptyDir:
-            sizeLimit: 512Mi
+          persistentVolumeClaim:
+            claimName: rag-assistant-uploads
 
-        # /app/chroma_db — base vectorielle
-        # En production, utiliser un PVC pour la persistance
+        # /app/chroma_db — base vectorielle (persistante, voir pvc.yaml)
         - name: chroma-volume
-          emptyDir:
-            sizeLimit: 1Gi
+          persistentVolumeClaim:
+            claimName: rag-assistant-chroma

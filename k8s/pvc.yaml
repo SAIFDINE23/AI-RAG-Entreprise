@@ -1,0 +1,33 @@
+# ============================================================
+# Enterprise RAG Assistant — Stockage persistant
+# ============================================================
+# Sans PVC, les documents indexés (Chroma) et les PDF disparaîtraient
+# à chaque redémarrage du pod. K3s fournit la classe « local-path ».
+# ============================================================
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: rag-assistant-chroma
+  namespace: rag-assistant
+  labels:
+    app.kubernetes.io/name: rag-assistant
+    app.kubernetes.io/part-of: enterprise-rag-assistant
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: rag-assistant-uploads
+  namespace: rag-assistant
+  labels:
+    app.kubernetes.io/name: rag-assistant
+    app.kubernetes.io/part-of: enterprise-rag-assistant
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 1Gi

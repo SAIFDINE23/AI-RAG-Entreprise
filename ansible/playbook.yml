@@ -16,6 +16,7 @@
   vars:
     google_api_key: "{{ lookup('env', 'GOOGLE_API_KEY') }}"
     groq_api_key: "{{ lookup('env', 'GROQ_API_KEY') }}"
+    admin_api_key: "{{ lookup('env', 'ADMIN_API_KEY') }}"
     github_repo: "https://github.com/SAIFDINE23/AI-RAG-Entreprise.git"
 
   tasks:
@@ -198,7 +199,8 @@
         kubectl create secret generic rag-assistant-secrets \
           --from-literal=GOOGLE_API_KEY="{{ google_api_key }}" \
           --from-literal=GROQ_API_KEY="{{ groq_api_key }}" \
-          -n rag-assistant \
+          {% if admin_api_key != "" %}--from-literal=ADMIN_API_KEY="{{ admin_api_key }}" \
+          {% endif %}          -n rag-assistant \
           --dry-run=client -o yaml | kubectl apply -f -
       environment:
         KUBECONFIG: /etc/rancher/k3s/k3s.yaml
@@ -225,6 +227,7 @@
         cd /home/ubuntu/AI-RAG-Entreprise
         kubectl apply -f k8s/namespace.yaml
         kubectl apply -f k8s/networkpolicy.yaml
+        kubectl apply -f k8s/pvc.yaml
         kubectl apply -f k8s/deployment.yaml
         kubectl apply -f k8s/service.yaml
       environment:

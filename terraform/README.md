@@ -14,6 +14,7 @@ Déploie l'application **Enterprise RAG Assistant** sur AWS EC2 avec K3s + ArgoC
 ```bash
 export GOOGLE_API_KEY="ta_vraie_clé_google"
 export GROQ_API_KEY="ta_vraie_clé_groq"
+export ADMIN_API_KEY="une_clé_longue_et_aléatoire"   # protège l'upload de documents
 ```
 
 ---
@@ -29,16 +30,16 @@ terraform init
 # Voir ce qui sera créé
 terraform plan
 
-# Créer l'infrastructure (EC2 t3.small, VPC, Security Group...)
-terraform apply
+# Créer l'infrastructure (EC2 t3.medium, VPC, Security Group...)
+terraform apply -var 'admin_cidr=["TON.IP.PUBLIQUE/32"]'   # ton IP : curl ifconfig.me
 ```
 
-**⚠️ Coût** : ~0.02 €/heure (~0.50 €/jour)
+**⚠️ Coût** : ~0.04 €/heure (~1 €/jour)
 
 Terraform va créer :
 - ✅ VPC + Subnet + Internet Gateway
-- ✅ Security Group (ports 22, 80, 443, 8080, 6443)
-- ✅ EC2 `t3.small` (Ubuntu 24.04, 2 Go RAM)
+- ✅ Security Group (22, 6443 et 30443 limités à ton IP ; 30080 public)
+- ✅ EC2 `t3.medium` (Ubuntu 24.04, 4 Go RAM)
 - ✅ Elastic IP publique
 - ✅ Clé SSH (`rag-assistant-key.pem`)
 - ✅ Inventaire Ansible (`../ansible/inventory.ini`)

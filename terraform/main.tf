@@ -3,8 +3,8 @@
 # ============================================================
 # Provisionne :
 #   - VPC + Subnet + Internet Gateway
-#   - Security Group (ports 22, 80, 443, 8080)
-#   - EC2 t3.small (Ubuntu 24.04)
+#   - Security Group (22, 6443, 30443 restreints ; 30080 public)
+#   - EC2 t3.medium (Ubuntu 24.04)
 #   - Key Pair SSH
 # ============================================================
 
@@ -92,65 +92,36 @@ resource "aws_security_group" "rag_assistant" {
   description = "Security group for RAG Assistant EC2"
   vpc_id      = aws_vpc.main.id
 
-  # SSH
+  # Administration : seulement depuis var.admin_cidr (SSH, API K3s, ArgoCD)
   ingress {
     description = "SSH"
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = var.admin_cidr
   }
 
-  # HTTP
-  ingress {
-    description = "HTTP"
-    from_port   = 80
-    to_port     = 80
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  # HTTPS
-  ingress {
-    description = "HTTPS"
-    from_port   = 443
-    to_port     = 443
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  # ArgoCD UI
-  ingress {
-    description = "ArgoCD UI"
-    from_port   = 8080
-    to_port     = 8080
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  # K3s API (pour kubectl depuis l'extérieur si besoin)
   ingress {
     description = "K3s API"
     from_port   = 6443
     to_port     = 6443
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = var.admin_cidr
   }
 
-  # App RAG (NodePort)
-  ingress {
-    description = "RAG App NodePort"
-    from_port   = 30080
-    to_port     = 30080
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  # ArgoCD UI (NodePort)
   ingress {
     description = "ArgoCD NodePort"
     from_port   = 30443
     to_port     = 30443
+    protocol    = "tcp"
+    cidr_blocks = var.admin_cidr
+  }
+
+  # Application RAG (NodePort) : publique, l'ajout de documents exige ADMIN_API_KEY
+  ingress {
+    description = "RAG App NodePort"
+    from_port   = 30080
+    to_port     = 30080
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }
@@ -195,7 +166,7 @@ resource "local_file" "private_key" {
 }
 
 # ────────────────────────────────────────────────
-# 4. EC2 Instance (Ubuntu 24.04, t3.small, 2 Go RAM)
+# 4. EC2 Instance (Ubuntu 24.04, t3.medium, 4 Go RAM)
 # ────────────────────────────────────────────────
 data "aws_ami" "ubuntu" {
   most_recent = true
