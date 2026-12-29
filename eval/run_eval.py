@@ -9,6 +9,7 @@ Les vecteurs sont mis en cache dans eval/.cache pour ne pas consommer le quota.
 import argparse
 import hashlib
 import json
+import os
 import re
 import sys
 import tempfile
@@ -54,7 +55,10 @@ class CachedEmbeddings(Embeddings):
 
     def save(self):
         CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
-        CACHE_FILE.write_text(json.dumps(self.cache), encoding="utf-8")
+        # Écriture atomique : un arrêt en cours d'écriture ne doit pas corrompre le cache.
+        tmp = CACHE_FILE.with_suffix(f".{os.getpid()}.tmp")
+        tmp.write_text(json.dumps(self.cache), encoding="utf-8")
+        tmp.replace(CACHE_FILE)
 
     def embed_documents(self, texts):
         keys = [self.key(self.model, "document", t) for t in texts]
@@ -167,8 +171,13 @@ def main():
         if expected:
             record["precision_document"] = mean(c.metadata["source"] in expected for c in found[:api.TOP_K])
         if chain:
+            # Les extraits que le modèle va lire (même chemin que la chaîne) : RAGAS en a besoin.
+            sent, _ = api.retrieve(store, q["question"])
             result, seconds = ask_with_retry(chain, q["question"])
-            record.update(reponse=result["answer"], sources=result["sources"], secondes=round(seconds, 2),
+            # Avec le nom du document et la page, comme le modèle les voit dans son contexte.
+            record.update(contextes=[f"[Document : {c.metadata['source']}, page {c.metadata['page'] + 1}]\n{c.page_content}"
+                                     for c in sent],
+                          reponse=result["answer"], sources=result["sources"], secondes=round(seconds, 2),
                           verdict=classify(result["answer"], q["verif"], q["type"]))
         results.append(record)
         print(q["id"], record["rangs"], record.get("verdict", ""), flush=True)

@@ -1,0 +1,681 @@
+{
+ "resume": {
+  "recherche": "hybride",
+  "rerank": "non",
+  "extraits_transmis": 4,
+  "rappel@4": 0.6388888888888888,
+  "rappel@5": 0.6944444444444444,
+  "rappel@20": 0.9444444444444444,
+  "mrr": 0.6092185592185592,
+  "precision_document": 0.8055555555555556,
+  "latence_recherche_p95_s": 0.233,
+  "reponses_justes": 0.6111111111111112,
+  "refus_a_tort": 0.16666666666666666,
+  "reponses_inventees_hors_corpus": 0.0,
+  "latence_p95_s": 12.89
+ },
+ "questions": [
+  {
+   "id": "Q01",
+   "type": "simple",
+   "question": "À quelle fréquence l'exercice de défense contre l'incendie doit-il être renouvelé dans un entrepôt couvert ?",
+   "rangs": [
+    1
+   ],
+   "recherche_s": 0.193,
+   "precision_document": 0.75,
+   "contextes": [
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 45]\n« En cas d'installation de systèmes d'extinction automatique d'incendie, ceux-ci sont\nconçus, installés et entretenus régulièrement conformément aux référentiels\nreconnus. L'efficacité de cette installation est qualifiée et vérifiée par des organismes\nreconnus compétents dans le domaine de l'extinction automatique ; la qualification\nprécise que l'installation est adaptée aux produits stockés, y compris en cas de\nliquides et solides liquéfiables combustibles et à leurs conditions de stockage.\n« Dans le trimestre qui suit le début de l'exploitation de tout entrepôt soumis à\nenregistrement ou à autorisation, l'exploitant organise un exercice de défense contre\nl'incendie. Cet exercice est renouvelé au moins tous les trois ans. Les exercices font\nl'objet de comptes rendus qui sont tenus à la disposition de l'inspection des\ninstallations classes et conservés au moins quatre ans dans le dossier prévu au point\n1.2 de la présente annexe.",
+    "[Document : arrete-2010-04-15-polymeres-2662.pdf, page 19]\nDans le trimestre qui suit le début de l'exploitation de tout dépôt, l'exploitant\norganise un exercice de défense contre l'incendie. Cet exercice est renouvelé au\nmoins tous les trois ans. Pour les installations existantes, un tel exercice est réalisé a\nminima dans les trois ans qui suivent la publication du présent arrêté.\nLes exercices font l'objet de comptes rendus conservés au moins quatre ans dans le\ndossier prévu au point 1.2 de la présente annexe.\n2.2.15. Cuvettes de rétention\nTout stockage de produits liquides susceptibles de créer une pollution de l'eau ou du\nsol est associé à une capacité de rétention dont le volume est au moins égal à la plus\ngrande des deux valeurs suivantes :\n- 100 % de la capacité du plus grand réservoir ;\n- 50 % de la capacité globale des réservoirs associés.\nLa capacité de rétention est étanche aux produits qu'elle pourrait contenir et résiste\nà l'action physique et chimique des fluides. Il en est de même pour son dispositif",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 52]\nd'extinction automatique d'incendie, du personnel formé aux tâches de sécurité\nincendie est présent en permanence. Les autres moyens d'extinction sont renforcés,\ntenus prêts à l'emploi. L'exploitant définit les autres mesures qu'il juge nécessaires\npour lutter contre l'incendie et évacuer les personnes présentes, afin de s'adapter\naux risques et aux enjeux de l'installation.\n« L'exploitant inclut les mesures précisées ci-dessus au plan de défense incendie\ndéfini au point 23. »\n23. Plan de défense incendie\n(Arrêté du 24 septembre 2020, article 1er, 7°)\n« Pour tout entrepôt, un plan de défense incendie est établi par l'exploitant, en se\nbasant sur les scénarios d'incendie les plus défavorables d'une unique cellule.\n« L'alinéa précédent est applicable à compter du 31 décembre 2023 pour les\nentrepôts existants ou dont la déclaration ou le dépôt du dossier complet\nd'enregistrement est antérieur au 1er janvier 2021, soumis à déclaration ou",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 45]\nEn outre, le nombre minimal de ces dégagements permet que tout point de l'entrepôt\nne soit pas distant de plus de 75 mètres effectifs (parcours d'une personne dans les\nallées) d'un espace protégé, et 25 mètres dans les parties de l'entrepôt formant cul-\nde-sac.\nDeux issues au moins, vers l'extérieur de l'entrepôt ou sur un espace protégé, dans\ndeux directions opposées, sont prévues dans chaque cellule de stockage d'une\nsurface supérieure à 1 000 m2. En présence de personnel, ces issues ne sont pas\nverrouillées et sont facilement manœuvrables.\nDans le trimestre qui suit le début de l'exploitation de tout entrepôt, l'exploitant\norganise un exercice d'évacuation. Il est renouvelé au moins tous les six mois sans"
+   ],
+   "reponse": "L’exercice de défense contre l’incendie doit être renouvelé **au moins tous les trois ans** [1][2].",
+   "sources": [
+    {
+     "ref": 1,
+     "filename": "arrete-2017-04-11-entrepots-1510.pdf",
+     "page": 45
+    },
+    {
+     "ref": 2,
+     "filename": "arrete-2010-04-15-polymeres-2662.pdf",
+     "page": 19
+    }
+   ],
+   "secondes": 0.92,
+   "verdict": "juste",
+   "ragas": {
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.813
+   }
+  },
+  {
+   "id": "Q02",
+   "type": "simple",
+   "question": "Dans un entrepôt couvert, à quelle fréquence minimale l'état des matières stockées est-il mis à jour ?",
+   "rangs": [
+    2,
+    1
+   ],
+   "recherche_s": 0.152,
+   "precision_document": 1.0,
+   "contextes": [
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 16]\naccessible dans les mêmes conditions.\n« Pour les matières dangereuses et les cellules liquides et solides liquéfiables\ncombustibles, cet état est mis à jour, a minima, de manière quotidienne.\n« Un recalage périodique est effectué par un inventaire physique, au moins\nannuellement, le cas échéant, de manière tournante.\n« L'état des matières stockées est référencé dans le plan d'opération interne lorsqu'il\nexiste.\n« L'exploitant dispose, avant réception des matières, des fiches de données de\nsécurité pour les matières dangereuses, prévues dans le code du travail lorsqu'elles\nexistent, ou tout autre document équivalent. Ces documents sont facilement",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 16]\nl'inspection des installations classées et des autorités sanitaires, dans des lieux et par\ndes moyens convenus avec eux à l'avance ;\n« 2. répondre aux besoins d'information de la population ; un état sous format\nsynthétique permet de fournir une information vulgarisée sur les substances,\nproduits, matières ou déchets présents au sein de chaque zone d'activités ou de\nstockage. Ce format est tenu à disposition du préfet à cette fin.\n« L'état des matières stockées est mis à jour a minima de manière hebdomadaire et\naccessible à tout moment, y compris en cas d'incident, accident, pertes d'utilité ou\ntout autre événement susceptible d'affecter l'installation. Il est accompagné d'un plan\ngénéral des zones d'activités ou de stockage utilisées pour réaliser l'état qui est\naccessible dans les mêmes conditions.\n« Pour les matières dangereuses et les cellules liquides et solides liquéfiables\ncombustibles, cet état est mis à jour, a minima, de manière quotidienne.",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 17]\naccessibles et tenus en permanence à la disposition, dans les mêmes conditions que\nl'état des matières stockées.\nCes dispositions sont applicables à compter du 1er janvier 2022.\n« II. Dispositions applicables aux installations à déclaration :\n« L'exploitant tient à jour un état des matières stockées.\n« L'exploitant dispose, sur le site et avant réception des matières, des fiches de\ndonnées de sécurité pour les matières dangereuses, prévues dans le code du travail.\n« Ces documents sont tenus en permanence, de manière facilement accessible, à\ndisposition des services d'incendie et de secours et de l'inspection des installations\nclassées. »\n1.5. Dispositions en cas d'incendie\n(Arrêté du 24 septembre 2020, article 1er, 7°)\n« En cas de sinistre, l'exploitant prend les dispositions nécessaires pour assurer la\nsécurité des personnes et réaliser les premières mesures de sécurité. Il met en œuvre\nles actions prévues par le plan de défense incendie défini au point 23 de la présente",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 15]\ncombustibles non dangereuses ou ne relevant pas d'un classement au titre de la\nnomenclature des installations classées.\n« Cet état des matières stockées permet de répondre aux deux objectifs suivants :\n« 1. servir aux besoins de la gestion d'un événement accidentel ; en particulier, cet\nétat permet de connaître la nature et les quantités approximatives des substances,\nproduits, matières ou déchets, présents au sein de chaque zone d'activités ou de\nstockage."
+   ],
+   "reponse": "L’état des matières stockées doit être mis à jour au minimum chaque semaine — et, pour les matières dangereuses ou les liquides/solides liquéfiables combustibles, au minimum chaque jour [1].",
+   "sources": [
+    {
+     "ref": 1,
+     "filename": "arrete-2017-04-11-entrepots-1510.pdf",
+     "page": 16
+    }
+   ],
+   "secondes": 0.57,
+   "verdict": "juste",
+   "ragas": {
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.825
+   }
+  },
+  {
+   "id": "Q03",
+   "type": "simple",
+   "question": "Quelle teneur en hydrocarbures les eaux pluviales rejetées par un entrepôt ne doivent-elles pas dépasser ?",
+   "rangs": [
+    1
+   ],
+   "recherche_s": 0.096,
+   "precision_document": 0.5,
+   "contextes": [
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 19]\ncorrectement dimensionnés ou tout autre dispositif d'effet équivalent. Le bon\nfonctionnement de ces équipements fait l'objet de vérifications au moins annuelles.\nLes eaux pluviales susvisées rejetées respectent les conditions suivantes :\n- pH compris entre 5,5 et 8,5 ;\n- la couleur de l'effluent ne provoque pas de coloration persistante du milieu\nrécepteur ;\n- l'effluent ne dégage aucune odeur ;\n- teneur en matières en suspension inférieure à 100 mg/l ;\n- teneur en hydrocarbures inférieure à 10 mg/l ;\n- teneur chimique en oxygène sur effluent non décanté (DCO) inférieure à 300 mg/l ;\n- teneur biochimique en oxygène sur effluent non décanté (DBO5) inférieure à 100\nmg/l.\nLorsque le ruissellement sur l'ensemble des surfaces (toitures, aires de parking, etc.)\nde l'entrepôt, en cas de pluie correspondant au maximal décennal de précipitations,\nest susceptible de générer un débit à la sortie des ouvrages de traitement de ces",
+    "[Document : arrete-2010-04-15-polymeres-2662.pdf, page 26]\nde stockages et autres surfaces imperméables, sont collectées par un réseau\nspécifique et traitées par un ou plusieurs dispositifs séparateur d'hydrocarbures\ncorrectement dimensionnés ou tout autre dispositif d'effet équivalent. Le bon\nfonctionnement de ces équipements fait l'objet de vérifications au moins annuelles.\nLes eaux pluviales susvisées rejetées respectent les conditions suivantes :\n- pH compris entre 5,5 et 8,5 ;\n- la couleur de l'effluent ne provoque pas de coloration persistante du milieu\nrécepteur ;\n- l'effluent ne dégage aucune odeur ;\n- teneur en matières en suspension inférieure à 100 mg/l ;\n- teneur en hydrocarbures inférieure à 10 mg/l ;\n- teneur chimique en oxygène sur effluent non décanté (DCO) inférieure à 300 mg/l ;\n- teneur biochimique en oxygène sur effluent non décanté (DBO5) inférieure à 100\nmg/l.\nLorsque le ruissellement sur l'ensemble des surfaces (toitures, aires de parkings, etc.)",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 19]\ndirectement ou indirectement, des gaz ou vapeurs toxiques, inflammables ou\nodorantes ;\n- de tout produit susceptible de nuire à la conservation des ouvrages, ainsi que des\nmatières décomposables ou précipitables qui, directement ou indirectement, sont\nsusceptibles d'entraver le bon fonctionnement des ouvrages.\n1.6.4. Eaux pluviales\nLes eaux pluviales non souillées ne présentant pas une altération de leur qualité\nd'origine sont évacuées par un réseau spécifique.\nLes eaux pluviales susceptibles d'être polluées, notamment par ruissellement sur les\nvoies de circulation, aires de stationnement, de chargement et déchargement, aires\nde stockage et autres surfaces imperméables, sont collectées par un réseau\nspécifique et traitées par un ou plusieurs dispositifs séparateurs d'hydrocarbures\ncorrectement dimensionnés ou tout autre dispositif d'effet équivalent. Le bon\nfonctionnement de ces équipements fait l'objet de vérifications au moins annuelles.",
+    "[Document : arrete-2010-04-15-polymeres-2662.pdf, page 26]\n3.3. Caractéristiques générales de l'ensemble des rejets\nLes effluents rejetés sont exempts :\n- de matières flottantes ;\n- de produits susceptibles de dégager, en égout ou dans le milieu naturel,\ndirectement ou indirectement, des gaz ou vapeurs toxiques, inflammables ou\nodorantes ;\n- de tout produit susceptible de nuire à la conservation des ouvrages, ainsi que des\nmatières déposables ou précipitables qui, directement ou indirectement, sont\nsusceptibles d'entraver le bon fonctionnement des ouvrages.\n3.4. Eaux pluviales\nLes eaux pluviales non souillées ne présentant pas une altération de leur qualité\nd'origine sont évacuées par un réseau spécifique.\nLes eaux pluviales susceptibles d'être polluées, notamment par ruissellement sur les\nvoies de circulation, aires de stationnement, de chargement et déchargement, aires\nde stockages et autres surfaces imperméables, sont collectées par un réseau\nspécifique et traitées par un ou plusieurs dispositifs séparateur d'hydrocarbures"
+   ],
+   "reponse": "Les eaux pluviales rejetées ne doivent pas contenir plus de **10 mg/l d’hydrocarbures** [1][2].",
+   "sources": [
+    {
+     "ref": 1,
+     "filename": "arrete-2017-04-11-entrepots-1510.pdf",
+     "page": 19
+    },
+    {
+     "ref": 2,
+     "filename": "arrete-2010-04-15-polymeres-2662.pdf",
+     "page": 26
+    }
+   ],
+   "secondes": 0.54,
+   "verdict": "juste",
+   "ragas": {
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.824
+   }
+  },
+  {
+   "id": "Q04",
+   "type": "simple",
+   "question": "Quelle est la hauteur maximale des cellules d'un entrepôt couvert ?",
+   "rangs": [
+    1
+   ],
+   "recherche_s": 0.233,
+   "precision_document": 0.75,
+   "contextes": [
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 36]\n- les parois séparatives dépassent d'au moins 1 mètre la couverture au droit du\nfranchissement. Cette disposition n'est pas applicable si un dispositif équivalent,\nempêchant la propagation de l'incendie d'une cellule vers une autre par la toiture, est\nmis en place.\n7. Dimensions des cellules\n(Arrêté du 24 septembre 2020, article 1er, 7°)\nLa surface maximale des cellules est égale à 3 000 mètres carrés en l'absence de\nsystème d'extinction automatique d'incendie ou 12 000 mètres carrés en présence de\nsystème d'extinction automatique d'incendie. La hauteur maximale des cellules est\nlimitée à 23 mètres.",
+    "[Document : arrete-2010-04-15-polymeres-2662.pdf, page 12]\nsatisfont une classe de durabilité C 2.\n2.2.7. Cellules\nLa surface maximale des cellules est égale à 3 000 mètres carrés en l'absence de\nsystème d'extinction automatique d'incendie et 6 000 mètres carrés en présence\nd'un système d'extinction automatique d'incendie adapté au type de produits\nstockés.\n2.2.8. Cantonnement et désenfumage\n2.2.8.1. Cantonnement\nLes cellules de stockage sont divisées en cantons de désenfumage d'une superficie\nmaximale de 1 600 mètres carrés et d'une longueur maximale de 60 mètres.\nLes écrans de cantonnement sont constitués soit par des éléments de la structure\n(couverture, poutre, murs), soit par des écrans fixes, rigides ou flexibles ou enfin par\ndes écrans mobiles asservis à la détection incendie.\nLes écrans de cantonnement sont DH 30 en référence à la norme NF EN 12 101-1,\nversion juin 2006.\nLa hauteur des écrans de cantonnement est déterminée conformément à l'annexe de\nl'instruction technique 246 susvisée.",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 38]\n2° Hauteur maximale de stockage : 8 mètres maximum ;\n3° Largeurs des allées entre îlots : 2 mètres minimum.\nEn l'absence de système d'extinction automatique, les matières stockées en\nrayonnage ou en palettier respectent les dispositions suivantes :\n1° Hauteur maximale de stockage : 10 mètres maximum ;\n2° Largeurs des allées entre ensembles de rayonnages ou de palettiers : 2 mètres\nminimum.",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 60]\n« En complément et par dérogation aux dispositions correspondantes du point 9 de\nl'annexe II, dans le cas des cellules et chambres frigorifiques à température négative,\n« - la distance par rapport aux parois de la cellule pour les stockages en rayonnage\nou en palettier est supérieure ou égale à 0,15 mètre ;\n« - en l'absence de détection haute sensibilité pour les cellules à température\nnégative, les matières stockées en rayonnage ou en palettier respectent la\ndisposition suivante : hauteur maximale de stockage : 10 mètres maximum ;\n« - les matières conditionnées dans des contenants autoporteurs gerbables sont\nstockées de la manière suivante :\n« - les îlots au sol ont une surface limitée à 1 000 mètres carrés ;\n« - la hauteur maximale de stockage est égale à 10 mètres ;\n« - la distance minimale entre deux îlots est de 2 mètres. »\n« 27.5. Détection automatique d'incendie »\n« En complément des dispositions du premier alinéa du point 12 de l'annexe II, la"
+   ],
+   "reponse": "La hauteur maximale des cellules d’un entrepôt couvert est de 23 mètres [1].",
+   "sources": [
+    {
+     "ref": 1,
+     "filename": "arrete-2017-04-11-entrepots-1510.pdf",
+     "page": 36
+    }
+   ],
+   "secondes": 0.83,
+   "verdict": "juste",
+   "ragas": {
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.893
+   }
+  },
+  {
+   "id": "Q05",
+   "type": "simple",
+   "question": "Pour un entrepôt soumis à déclaration, dans quel délai un nouvel exploitant doit-il déclarer le changement au préfet ?",
+   "rangs": [
+    1
+   ],
+   "recherche_s": 0.166,
+   "precision_document": 1.0,
+   "contextes": [
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 22]\nclassées.\n1.8.5. Changement d'exploitant\nLorsque l'installation change d'exploitant, le nouvel exploitant ou son représentant en\nfait la déclaration au préfet dans le mois qui suit la prise en charge de l'exploitation.\nCette déclaration mentionne, s'il s'agit d'une personne physique, les noms, prénoms\net domicile du nouvel exploitant et, s'il s'agit d'une personne morale, sa\ndénomination ou sa raison sociale, sa forme juridique, l'adresse de son siège social\nainsi que la qualité du signataire de la déclaration.\n1.8.6. Cessation d'activité\nLorsqu'une installation classée est mise à l'arrêt définitif, l'exploitant notifie au préfet\nla date de cet arrêt au moins un mois avant celui-ci. La notification de l'exploitant\nindique notamment les mesures de mise en sécurité du site et de remise en état\nprévues ou réalisées.\n2. Règles d'implantation\n(Arrêté du 24 septembre 2020, article 1er, 7°)\nI. Pour les installations soumises à enregistrement ou à autorisation, les parois",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 21]\nsusmentionné.\n1.8.2. Modifications\nToute modification apportée par le déclarant à l'installation, à son mode\nd'exploitation ou à son voisinage, entraînant un changement notable des éléments du\ndossier de déclaration initiale, est portée, avant sa réalisation, à la connaissance du\npréfet, qui peut exiger une nouvelle déclaration en application de l'article R. 512-54.\n1.8.3. Contenu de la déclaration",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 52]\nentrepôts existants ou dont la déclaration ou le dépôt du dossier complet\nd'enregistrement est antérieur au 1er janvier 2021, soumis à déclaration ou\nenregistrement, lorsque ces entrepôts n'étaient pas soumis à cette obligation par\nailleurs. »\nLe plan de défense incendie comprend :\n- « les schémas d'alarme et d'alerte » décrivant les actions à mener à compter de la",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 22]\nLa déclaration précise les mesures prises relatives aux conditions d'utilisation,\nd'épuration et d'évacuation des eaux résiduaires et des émanations de toutes\nnatures ainsi que d'élimination des déchets et résidus en vue de respecter les\ndispositions du présent arrêté.\n1.8.4. Déclaration d'accident ou de pollution accidentelle\nL'exploitant d'une installation est tenu de déclarer dans les meilleurs délais à\nl'inspection des installations classées les accidents ou incidents survenus du fait du\nfonctionnement de cette installation qui sont de nature à porter atteinte aux intérêts\nmentionnés à l'article L. 511-1 du code de l'environnement.\nUn registre rassemblant l'ensemble des déclarations faites au titre du présent article\nest tenu à jour et mis, sur demande, à la disposition de l'inspecteur des installations\nclassées.\n1.8.5. Changement d'exploitant\nLorsque l'installation change d'exploitant, le nouvel exploitant ou son représentant en"
+   ],
+   "reponse": "Le nouvel exploitant doit déclarer le changement au préfet « dans le mois qui suit la prise en charge de l’exploitation » [1].",
+   "sources": [
+    {
+     "ref": 1,
+     "filename": "arrete-2017-04-11-entrepots-1510.pdf",
+     "page": 22
+    }
+   ],
+   "secondes": 1.1,
+   "verdict": "juste",
+   "ragas": {
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.84
+   }
+  },
+  {
+   "id": "Q06",
+   "type": "simple",
+   "question": "Le stockage de polymères en mezzanine est-il autorisé ?",
+   "rangs": [
+    12
+   ],
+   "recherche_s": 0.244,
+   "precision_document": 1.0,
+   "contextes": [
+    "[Document : arrete-2010-04-15-polymeres-2662.pdf, page 22]\n2.4. Exploitation\n2.4.1. Stockages\nLe stockage est divisé en îlots dont la surface maximale au sol est de 400 mètres\ncarrés. Des passages libres, d'au moins 2 mètres de largeur, entretenus en état de\npropreté, sont réservés latéralement autour de chaque îlot, de façon à faciliter\nl'intervention des services de sécurité en cas d'incendie.\nDans tous les cas, le stockage est organisé de telle façon qu'au minimum le tiers de\nla surface au sol n'est en aucun cas utilisée à des fins de stockage.\nLes polymères à l'état de substances ou préparations inflammables sont stockés sur\nune aire spécifique, à une distance d'au moins 5 mètres des autres produits stockés.\nDe même, les produits susceptibles de réagir dangereusement ensemble sont\nstockés sur des îlots séparés d'au moins 5 mètres.\nLa hauteur des stockages en masse n'excède pas 8 mètres sauf dans le cas du\nstockage en silos, tel que défini au point 2.2.9.\nUne distance minimale d'1 mètre est respectée par rapport aux parois et aux",
+    "[Document : arrete-2010-04-15-polymeres-2662.pdf, page 36]\nSource URL: https://aida.ineris.fr/reglementation/arrete-150410-relatif-prescriptions-\ngenerales-applicables-stockages-polymeres",
+    "[Document : arrete-2010-04-15-polymeres-2662.pdf, page 2]\nd'assurances et le Centre national de prévention et de protection, édition septembre\n2001 (document technique D 9) ;\nVu l'avis des organisations professionnelles intéressées ;\nVu l'avis du Conseil supérieur des installations classées du 6 avril 2010,\nArrête :\nArticle 1er de l'arrêté du 15 avril 2010\n(Arrêté du 24 septembre 2020, article 5 1°)\nLes stockages de polymères (matières plastiques, caoutchoucs, élastomères, résines\net adhésifs synthétiques) soumis à enregistrement sous la rubrique n° 2662 sont\nsoumis aux « dispositions des annexes I à IV du présent arrêté ». Les présentes\ndispositions s'appliquent sans préjudice des autres législations et des autres\ndispositions au titre de la législation des installations classées, notamment s'agissant\nde la récupération des produits usagés.\nArticle 2 de l'arrêté du 15 avril 2010\n(Arrêté du 24 septembre 2020, article 5 2°)",
+    "[Document : arrete-2010-04-15-polymeres-2662.pdf, page 1]\nArrêté du 15/04/10 relatif aux prescriptions générales\napplicables aux stockages de polymères (matières plastiques,\ncaoutchoucs, élastomères, résines et adhésifs synthétiques)\nrelevant du régime de l'enregistrement au titre de la rubrique\nn° 2662 de la nomenclature des installations classées pour la\nprotection de l'environnement \n(JO n° 109 du 12 mai 2010)\nNOR : DEVP1001998A\nTexte modifié par :\nArrêté du 24 septembre 2020 (JO n° 235 du 26 septembre 2020)\nArrêté du 17 août 2016 (JO n° 214 du 14 septembre 2016)\nVus\nLe ministre d'Etat, ministre de l'écologie, de l'énergie, du développement durable et\nde la mer, en charge des technologies vertes et des négociations sur le climat,\nVu le règlement (CE) n° 1272/2008 du Parlement européen et du Conseil du 16\ndécembre 2008 relatif à la classification, à l'étiquetage et à l'emballage des\nsubstances et des mélanges, modifiant et abrogeant les directives 67/548/CEE et\n1999/45/CE et modifiant le règlement (CE) n° 1907/2006 ;"
+   ],
+   "reponse": "Le contexte fourni ne mentionne aucune disposition concernant le stockage de polymères en mezzanine. Aucun extrait ne précise si cette pratique est autorisée ou interdite. [aucune information disponible dans les passages cités]",
+   "sources": [],
+   "secondes": 0.59,
+   "verdict": "à relire",
+   "ragas": {
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.0
+   }
+  },
+  {
+   "id": "Q07",
+   "type": "simple",
+   "question": "Dans un stockage de polymères, à quelle distance maximale d'un appareil d'incendie doit se trouver l'accès extérieur de chaque cellule ?",
+   "rangs": [
+    2
+   ],
+   "recherche_s": 0.145,
+   "precision_document": 0.5,
+   "contextes": [
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 43]\norganes de manœuvre sont accessibles en permanence aux services d'incendie et de\nsecours.\nLes prises de raccordement sont conformes aux normes en vigueur pour permettre\naux services d'incendie et de secours de s'alimenter sur ces points d'eau incendie.\nL'accès extérieur de chaque cellule est à moins de 100 mètres d'un point d'eau\nincendie. Les points d'eau incendie sont distants entre eux de 150 mètres maximum\n(les distances sont mesurées par les voies praticables aux engins des services\nd'incendie et de secours) :\n- d'extincteurs répartis à l'intérieur de l'entrepôt, sur les aires extérieures et dans les\nlieux présentant des risques spécifiques, à proximité des dégagements, bien visibles\net facilement accessibles. Les agents d'extinction sont appropriés aux risques à\ncombattre et compatibles avec les matières stockées ;\n- de robinets d'incendie armés, situés à proximité des issues. Ils sont disposés de telle",
+    "[Document : arrete-2010-04-15-polymeres-2662.pdf, page 18]\nvoisines.\nDispositions relatives à l'ensemble des stockages\n2.2.14. Moyens de lutte contre l'incendie\nL'installation est dotée de moyens de lutte contre l'incendie appropriés aux risques,\nnotamment :\n- plusieurs appareils d'incendie (bouches ou poteaux d'incendie) d'un diamètre\nnominal DN 100 ou DN 150.\nCes appareils sont alimentés par un réseau public ou privé. L'accès extérieur de\nchaque cellule est à moins de 100 mètres d'un appareil d'incendie. Les appareils\nd'incendie sont distants entre eux de 150 mètres maximum (les distances sont\nmesurées par les voies praticables aux engins d'incendie et de secours).\nLes réseaux garantissent l'alimentation des appareils sous une pression dynamique\nminimale de 1 bar sans dépasser 8 bars. Les réseaux sont en mesure de fournir un\ndébit minimum de 120 mètres cubes par heure durant deux heures.\nSi un complément est nécessaire, il peut être apporté par une ou plusieurs réserves",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 24]\neffets létaux (seuil des effets thermiques de 5 kW/m2) restent à l'intérieur du site.\n« III. Les parois externes des cellules de l'entrepôt (ou les éléments de structure dans\nle cas d'un entrepôt ouvert) sont suffisamment éloignées des stockages extérieurs et\ndes zones de stationnement susceptibles de favoriser la naissance d'un incendie\npouvant se propager à l'entrepôt.\n« La distance entre les parois externes des cellules de l'entrepôt et les stockages\nextérieurs susceptibles de favoriser la naissance d'un incendie n'est pas inférieure à\n10 mètres.\n« Cette distance peut être réduite à 1 mètre :\n« - si ces parois, ou un mur interposé entre les parois et les stockages extérieurs,\nsont REI 120, et si leur hauteur excède de 2 mètres les stockages extérieurs ;\n« - ou si les stockages extérieurs sont équipés d'un système d'extinction automatique\nd'incendie.\n« Cette disposition n'est pas applicable aux zones de préparation et réception de",
+    "[Document : arrete-2010-04-15-polymeres-2662.pdf, page 9]\n- au moins un de ses murs séparatifs se situe à moins de 23 mètres d'une façade\naccessible ;\n- la cellule comporte un dispositif automatique d'extinction.\n2.2.4. Etablissement du dispositif hydraulique depuis les engins\nA partir de chaque voie \" engins \" ou \" échelle \" est prévu un accès aux issues du\nbâtiment ou à l'installation par un chemin stabilisé d'1,8 mètre de large au minimum.\nLes quais de déchargement sont équipés d'une rampe dévidoir d'1,8 mètre de large\net de pente inférieure ou égale à 10 %, permettant l'accès à chaque cellule sauf s'il\nexiste des accès de plain-pied.\n2.2.5. Accès au dépôt des secours\nLes accès du dépôt permettent l'intervention rapide des secours. Leur nombre\nminimal permet que tout point du dépôt ne soit pas distant de plus de 50 mètres\neffectifs de l'un d'eux et 25 mètres dans les parties de l'entrepôt formant cul-de-sac.\nDeux issues au moins vers l'extérieur du dépôt ou sur un espace protégé, dans deux"
+   ],
+   "reponse": "L’accès extérieur de chaque cellule doit se situer à moins de 100 mètres d’un appareil d’incendie. [1]",
+   "sources": [
+    {
+     "ref": 1,
+     "filename": "arrete-2010-04-15-polymeres-2662.pdf",
+     "page": 18
+    }
+   ],
+   "secondes": 0.57,
+   "verdict": "juste",
+   "ragas": {
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.805
+   }
+  },
+  {
+   "id": "Q08",
+   "type": "piege",
+   "question": "Pour un entrepôt couvert neuf (rubrique 1510), quelle est la surface maximale d'une cellule équipée d'une extinction automatique ?",
+   "rangs": [
+    2
+   ],
+   "recherche_s": 0.219,
+   "precision_document": 1.0,
+   "contextes": [
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 82]\nLa surface maximale des cellules est égale à 3 000 mètres carrés en\nl'absence de système d'extinction automatique d'incendie et à 6 000\nmètres carrés en présence d'un système d'extinction automatique\nd'incendie adapté à la nature des produits stockés.\nLa surface d'une mezzanine occupe au maximum 50 % de la surface\ndu niveau inférieur de la cellule. Dans le cas où, dans une cellule, un\nniveau comporte plusieurs mezzanines, l'exploitant démontre, par une\nétude, que ces mezzanines n'engendrent pas de risque\nsupplémentaire, et notamment qu'elles ne gênent pas le\ndésenfumage en cas d'incendie.\nPour les entrepôts textile, la surface peut être portée à 85 % sous\nréserve que l'exploitant démontre, par une étude, que cette\nmezzanine n'engendre pas de risque supplémentaire, et notamment\nqu'elle ne gêne pas le désenfumage en cas d'incendie. \"",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 36]\n- les parois séparatives dépassent d'au moins 1 mètre la couverture au droit du\nfranchissement. Cette disposition n'est pas applicable si un dispositif équivalent,\nempêchant la propagation de l'incendie d'une cellule vers une autre par la toiture, est\nmis en place.\n7. Dimensions des cellules\n(Arrêté du 24 septembre 2020, article 1er, 7°)\nLa surface maximale des cellules est égale à 3 000 mètres carrés en l'absence de\nsystème d'extinction automatique d'incendie ou 12 000 mètres carrés en présence de\nsystème d'extinction automatique d'incendie. La hauteur maximale des cellules est\nlimitée à 23 mètres.",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 96]\nbâtiment.”\nLe point 5.1 n'est pas applicable. »\n6 Le point 6 n'est pas applicable aux installations existantes.\n7\nAux dispositions du point 7 se substituent les dispositions suivantes : \"\nLa taille des surfaces des cellules de stockage est limitée de façon à\nréduire la quantité de matières combustibles en feu et d'éviter la\npropagation du feu d'une cellule à l'autre.\nLa surface maximale des cellules est égale à 3 000 mètres carrés en\nl'absence de système d'extinction automatique d'incendie, ou 6 000\nmètres carrés en présence d'un système d'extinction automatique\nd'incendie et d'une étude démontrant que les zones d'effets\nthermiques supérieurs à 5 kW/m2 générés par l'incendie d'une cellule\nrestent à l'intérieur du site. Dans le cas des cellules de surface\nmaximale de 3 000 mètres carrés, la plus grande longueur des\ncellules est limitée à 75 mètres. \"",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 10]\nEntrepôt couvert : installation pourvue a minima d'une toiture, composée d'un ou\nplusieurs bâtiments, visée par la rubrique n° 1510.\nEntrepôt ouvert : entrepôt couvert qui n'est pas fermé sur au moins 70 % de son\npérimètre.\nEntrepôt fermé : entrepôt qui n'est pas un entrepôt ouvert.\nEspace protégé : espace séparé d'une cellule en feu par un dispositif au moins REI 60\net dans lequel le personnel est à l'abri des effets du sinistre. Il peut être constitué par\nun escalier encloisonné ou par une circulation encloisonnée. Par définition, les\ncellules adjacentes peuvent également constituer des espaces protégés.\n« Fosse d'extinction : dispositif constitué d'une fosse et de moyens d'extinction, qui\npermet d'éteindre les effluents enflammés avant qu'ils ne soient dirigés vers la\nrétention évitant ainsi la propagation du feu »\nGuichet de retrait et dépôt de marchandises : zones, ou locaux (autres que les quais\nde chargement et de déchargement) destinés à accueillir des personnes extérieures"
+   ],
+   "reponse": "La surface maximale d’une cellule d’un entrepôt couvert neuf (rubrique 1510) équipée d’un système d’extinction automatique d’incendie est de **12 000 m²**[1].",
+   "sources": [
+    {
+     "ref": 1,
+     "filename": "arrete-2017-04-11-entrepots-1510.pdf",
+     "page": 36
+    }
+   ],
+   "secondes": 6.2,
+   "verdict": "juste",
+   "ragas": {
+    "faithfulness": null,
+    "answer_relevancy": null
+   }
+  },
+  {
+   "id": "Q09",
+   "type": "piege",
+   "question": "Quelle est la surface maximale d'une cellule de stockage de polymères équipée d'une extinction automatique ?",
+   "rangs": [
+    5
+   ],
+   "recherche_s": 0.122,
+   "precision_document": 0.0,
+   "contextes": [
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 76]\nle franchissement du seuil mentionné par cet alinéa est soumis à\nl'application de l'article R. 181-46 du code de l'environnement.\n7\nAux dispositions du point 7 se substituent les dispositions suivantes :\n« La surface des cellules de stockage est limitée de façon à réduire la\nquantité de matières combustibles en feu et d'éviter la propagation du\nfeu d'une cellule à l'autre.\nLa surface maximale des cellules est égale à 3 000 mètres carrés en\nl'absence de système d'extinction automatique d'incendie ou 6 000\nmètres carrés en présence de système d'extinction automatique\nd'incendie.",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 96]\nbâtiment.”\nLe point 5.1 n'est pas applicable. »\n6 Le point 6 n'est pas applicable aux installations existantes.\n7\nAux dispositions du point 7 se substituent les dispositions suivantes : \"\nLa taille des surfaces des cellules de stockage est limitée de façon à\nréduire la quantité de matières combustibles en feu et d'éviter la\npropagation du feu d'une cellule à l'autre.\nLa surface maximale des cellules est égale à 3 000 mètres carrés en\nl'absence de système d'extinction automatique d'incendie, ou 6 000\nmètres carrés en présence d'un système d'extinction automatique\nd'incendie et d'une étude démontrant que les zones d'effets\nthermiques supérieurs à 5 kW/m2 générés par l'incendie d'une cellule\nrestent à l'intérieur du site. Dans le cas des cellules de surface\nmaximale de 3 000 mètres carrés, la plus grande longueur des\ncellules est limitée à 75 mètres. \"",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 36]\n- les parois séparatives dépassent d'au moins 1 mètre la couverture au droit du\nfranchissement. Cette disposition n'est pas applicable si un dispositif équivalent,\nempêchant la propagation de l'incendie d'une cellule vers une autre par la toiture, est\nmis en place.\n7. Dimensions des cellules\n(Arrêté du 24 septembre 2020, article 1er, 7°)\nLa surface maximale des cellules est égale à 3 000 mètres carrés en l'absence de\nsystème d'extinction automatique d'incendie ou 12 000 mètres carrés en présence de\nsystème d'extinction automatique d'incendie. La hauteur maximale des cellules est\nlimitée à 23 mètres.",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 82]\nLa surface maximale des cellules est égale à 3 000 mètres carrés en\nl'absence de système d'extinction automatique d'incendie et à 6 000\nmètres carrés en présence d'un système d'extinction automatique\nd'incendie adapté à la nature des produits stockés.\nLa surface d'une mezzanine occupe au maximum 50 % de la surface\ndu niveau inférieur de la cellule. Dans le cas où, dans une cellule, un\nniveau comporte plusieurs mezzanines, l'exploitant démontre, par une\nétude, que ces mezzanines n'engendrent pas de risque\nsupplémentaire, et notamment qu'elles ne gênent pas le\ndésenfumage en cas d'incendie.\nPour les entrepôts textile, la surface peut être portée à 85 % sous\nréserve que l'exploitant démontre, par une étude, que cette\nmezzanine n'engendre pas de risque supplémentaire, et notamment\nqu'elle ne gêne pas le désenfumage en cas d'incendie. \""
+   ],
+   "reponse": "- La plupart des extraits indiquent que, lorsqu’un système d’extinction automatique d’incendie est présent, la surface maximale d’une cellule de stockage est de **6 000 m²** : [1][2][3].  \n- Un seul extrait mentionne toutefois une surface maximale de **12 000 m²** en présence d’un tel système : [4].  \n\nAucun des passages fournis ne précise de règle particulière pour les cellules de stockage de polymères. Ainsi, le contexte ne donne pas de valeur distincte pour les polymères ; il indique seulement les limites générales de 6 000 m² (ou 12 000 m² selon l’extrait S1).",
+   "sources": [
+    {
+     "ref": 1,
+     "filename": "arrete-2017-04-11-entrepots-1510.pdf",
+     "page": 76
+    },
+    {
+     "ref": 2,
+     "filename": "arrete-2017-04-11-entrepots-1510.pdf",
+     "page": 82
+    },
+    {
+     "ref": 3,
+     "filename": "arrete-2017-04-11-entrepots-1510.pdf",
+     "page": 96
+    },
+    {
+     "ref": 4,
+     "filename": "arrete-2017-04-11-entrepots-1510.pdf",
+     "page": 36
+    }
+   ],
+   "secondes": 10.55,
+   "verdict": "à relire",
+   "ragas": {
+    "faithfulness": null,
+    "answer_relevancy": null
+   }
+  },
+  {
+   "id": "Q10",
+   "type": "piege",
+   "question": "Quelle est la superficie maximale d'un canton de désenfumage dans un entrepôt couvert ?",
+   "rangs": [
+    6
+   ],
+   "recherche_s": 0.123,
+   "precision_document": 0.5,
+   "contextes": [
+    "[Document : arrete-2010-04-15-polymeres-2662.pdf, page 12]\nsatisfont une classe de durabilité C 2.\n2.2.7. Cellules\nLa surface maximale des cellules est égale à 3 000 mètres carrés en l'absence de\nsystème d'extinction automatique d'incendie et 6 000 mètres carrés en présence\nd'un système d'extinction automatique d'incendie adapté au type de produits\nstockés.\n2.2.8. Cantonnement et désenfumage\n2.2.8.1. Cantonnement\nLes cellules de stockage sont divisées en cantons de désenfumage d'une superficie\nmaximale de 1 600 mètres carrés et d'une longueur maximale de 60 mètres.\nLes écrans de cantonnement sont constitués soit par des éléments de la structure\n(couverture, poutre, murs), soit par des écrans fixes, rigides ou flexibles ou enfin par\ndes écrans mobiles asservis à la détection incendie.\nLes écrans de cantonnement sont DH 30 en référence à la norme NF EN 12 101-1,\nversion juin 2006.\nLa hauteur des écrans de cantonnement est déterminée conformément à l'annexe de\nl'instruction technique 246 susvisée.",
+    "[Document : arrete-2010-04-15-polymeres-2662.pdf, page 13]\n2.2.8.2. Désenfumage\nLes cantons de désenfumage sont équipés en partie haute de dispositifs d'évacuation\nnaturelle des fumées et des chaleurs (DENFC).\nUn DENFC de superficie utile comprise entre 0,5 et 6 mètres carrés est prévu pour\n250 mètres carrés de superficie projetée de toiture.\nLes DENFC ne sont pas implantés sur la toiture à moins de 7 mètres des murs coupe-\nfeu.\nLes dispositifs d'évacuation des fumées sont composés d'exutoires à commande\nautomatique et manuelle. La surface utile de l'ensemble de ces exutoires n'est pas\ninférieure à 2 % de la superficie de chaque canton de désenfumage.\nUne commande manuelle est facilement accessible depuis chacune des issues du\nbâtiment ou de chacune des cellules de stockage. L'action d'une commande de mise\nen sécurité ne peut pas être inversée par une autre commande.\nEn exploitation normale, le réarmement (fermeture) est possible depuis le sol du\nbâtiment ou depuis la zone de désenfumage ou la cellule à désenfumer dans le cas",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 33]\ntitre des articles R. 4216-13 et suivants du code du travail ». La distance entre le\npoint bas de l'écran et le point le plus près du stockage est supérieure ou égale à 0,5\nmètre. Elle peut toutefois être réduite pour les zones de stockages automatisés.\nLes cantons de désenfumage sont équipés en partie haute de dispositifs d'évacuation\ndes fumées, gaz de combustion, chaleur et produits imbrûlés.\nDes exutoires à commande automatique et manuelle font partie des dispositifs\nd'évacuation des fumées. La surface utile de l'ensemble de ces exutoires n'est pas\ninférieure à 2 % de la superficie de chaque canton de désenfumage.\nLe déclenchement du désenfumage n'est pas asservi à la même détection que celle à\nlaquelle est asservi le système d'extinction automatique. Les dispositifs d'ouverture\nautomatique des exutoires sont réglés de telle façon que l'ouverture des organes de\ndésenfumage ne puisse se produire avant le déclenchement de l'extinction\nautomatique.",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 82]\nLa surface maximale des cellules est égale à 3 000 mètres carrés en\nl'absence de système d'extinction automatique d'incendie et à 6 000\nmètres carrés en présence d'un système d'extinction automatique\nd'incendie adapté à la nature des produits stockés.\nLa surface d'une mezzanine occupe au maximum 50 % de la surface\ndu niveau inférieur de la cellule. Dans le cas où, dans une cellule, un\nniveau comporte plusieurs mezzanines, l'exploitant démontre, par une\nétude, que ces mezzanines n'engendrent pas de risque\nsupplémentaire, et notamment qu'elles ne gênent pas le\ndésenfumage en cas d'incendie.\nPour les entrepôts textile, la surface peut être portée à 85 % sous\nréserve que l'exploitant démontre, par une étude, que cette\nmezzanine n'engendre pas de risque supplémentaire, et notamment\nqu'elle ne gêne pas le désenfumage en cas d'incendie. \""
+   ],
+   "reponse": "La superficie maximale d’un canton de désenfumage est de 1 600 m² [1].",
+   "sources": [
+    {
+     "ref": 1,
+     "filename": "arrete-2010-04-15-polymeres-2662.pdf",
+     "page": 12
+    }
+   ],
+   "secondes": 0.55,
+   "verdict": "faux",
+   "ragas": {
+    "faithfulness": null,
+    "answer_relevancy": null
+   }
+  },
+  {
+   "id": "Q11",
+   "type": "piege",
+   "question": "Quelle est la superficie maximale d'un canton de désenfumage pour un stockage de polymères ?",
+   "rangs": [
+    1
+   ],
+   "recherche_s": 0.091,
+   "precision_document": 0.5,
+   "contextes": [
+    "[Document : arrete-2010-04-15-polymeres-2662.pdf, page 12]\nsatisfont une classe de durabilité C 2.\n2.2.7. Cellules\nLa surface maximale des cellules est égale à 3 000 mètres carrés en l'absence de\nsystème d'extinction automatique d'incendie et 6 000 mètres carrés en présence\nd'un système d'extinction automatique d'incendie adapté au type de produits\nstockés.\n2.2.8. Cantonnement et désenfumage\n2.2.8.1. Cantonnement\nLes cellules de stockage sont divisées en cantons de désenfumage d'une superficie\nmaximale de 1 600 mètres carrés et d'une longueur maximale de 60 mètres.\nLes écrans de cantonnement sont constitués soit par des éléments de la structure\n(couverture, poutre, murs), soit par des écrans fixes, rigides ou flexibles ou enfin par\ndes écrans mobiles asservis à la détection incendie.\nLes écrans de cantonnement sont DH 30 en référence à la norme NF EN 12 101-1,\nversion juin 2006.\nLa hauteur des écrans de cantonnement est déterminée conformément à l'annexe de\nl'instruction technique 246 susvisée.",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 33]\ntitre des articles R. 4216-13 et suivants du code du travail ». La distance entre le\npoint bas de l'écran et le point le plus près du stockage est supérieure ou égale à 0,5\nmètre. Elle peut toutefois être réduite pour les zones de stockages automatisés.\nLes cantons de désenfumage sont équipés en partie haute de dispositifs d'évacuation\ndes fumées, gaz de combustion, chaleur et produits imbrûlés.\nDes exutoires à commande automatique et manuelle font partie des dispositifs\nd'évacuation des fumées. La surface utile de l'ensemble de ces exutoires n'est pas\ninférieure à 2 % de la superficie de chaque canton de désenfumage.\nLe déclenchement du désenfumage n'est pas asservi à la même détection que celle à\nlaquelle est asservi le système d'extinction automatique. Les dispositifs d'ouverture\nautomatique des exutoires sont réglés de telle façon que l'ouverture des organes de\ndésenfumage ne puisse se produire avant le déclenchement de l'extinction\nautomatique.",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 33]\nsont situés en niveau ou mezzanine le plancher est également au moins REI 120.\n« Les justificatifs attestant du respect des prescriptions du présent point, notamment\nles attestations de conformité, sont conservés et intégrés au dossier prévu au point\n1.2 de la présente annexe.\n«En ce qui concerne les cellules et chambres frigorifiques, les conditions d'application\nde ce point sont précisées au point 27.1 de la présente annexe. »\n5. Désenfumage\n(Arrêté du 24 septembre 2020, article 1er, 7°)\nLes cellules de stockage sont divisées en cantons de désenfumage d'une superficie\nmaximale de 1 650 mètres carrés et d'une longueur maximale de 60 mètres. Chaque\nécran de cantonnement est stable au feu de degré un quart d'heure, et a une hauteur\nminimale de 1 mètre « , sans préjudice des dispositions applicables par ailleurs au\ntitre des articles R. 4216-13 et suivants du code du travail ». La distance entre le\npoint bas de l'écran et le point le plus près du stockage est supérieure ou égale à 0,5",
+    "[Document : arrete-2010-04-15-polymeres-2662.pdf, page 22]\n2.4. Exploitation\n2.4.1. Stockages\nLe stockage est divisé en îlots dont la surface maximale au sol est de 400 mètres\ncarrés. Des passages libres, d'au moins 2 mètres de largeur, entretenus en état de\npropreté, sont réservés latéralement autour de chaque îlot, de façon à faciliter\nl'intervention des services de sécurité en cas d'incendie.\nDans tous les cas, le stockage est organisé de telle façon qu'au minimum le tiers de\nla surface au sol n'est en aucun cas utilisée à des fins de stockage.\nLes polymères à l'état de substances ou préparations inflammables sont stockés sur\nune aire spécifique, à une distance d'au moins 5 mètres des autres produits stockés.\nDe même, les produits susceptibles de réagir dangereusement ensemble sont\nstockés sur des îlots séparés d'au moins 5 mètres.\nLa hauteur des stockages en masse n'excède pas 8 mètres sauf dans le cas du\nstockage en silos, tel que défini au point 2.2.9.\nUne distance minimale d'1 mètre est respectée par rapport aux parois et aux"
+   ],
+   "reponse": "La superficie maximale d’un canton de désenfumage pour le stockage de polymères est de **1 600 m²**[1].",
+   "sources": [
+    {
+     "ref": 1,
+     "filename": "arrete-2010-04-15-polymeres-2662.pdf",
+     "page": 12
+    }
+   ],
+   "secondes": 7.03,
+   "verdict": "juste",
+   "ragas": {
+    "faithfulness": null,
+    "answer_relevancy": 0.876
+   }
+  },
+  {
+   "id": "Q12",
+   "type": "piege",
+   "question": "À quelle distance minimale des limites de l'établissement une installation de fabrication de pâte à papier doit-elle être implantée ?",
+   "rangs": [
+    1
+   ],
+   "recherche_s": 0.037,
+   "precision_document": 1.0,
+   "contextes": [
+    "[Document : arrete-2020-09-10-pate-a-papier.pdf, page 8]\n« STR » : Soufre total réduit qui correspond à la somme des composés suivants :\nsulfure d'hydrogène, méthylmercaptan, sulfure de diméthyle et disulfure de\ndiméthyle, exprimés en soufre.\n« TEC (TCF) » : Totalement exempt de chlore (Totally Chlorine Free).\nIII. Unités\nAu sens du présent arrêté, on entend par :\n« tSA » : Tonne de pâte sèche à l'air, ce qui correspond à une siccité de 90 %.\n« t » : Tonne de papier produite.\nChapitre II : Implantation et aménagement\nArticle 2-1 de l’arrêté du 10 septembre 2020\nRègles d'implantation\nL'installation est implantée et maintenue à une distance minimale de 10 mètres des\nlimites de l'établissement et à une distance minimale de 20 mètres des habitations et\ndes établissements recevant du public.\nEn cas d'impossibilité technique de respecter ces distances, l'exploitant propose des\nmesures alternatives permettant d'assurer un niveau de sécurité des tiers équivalent.\nL'installation n'est pas surmontée ni ne surmonte de locaux habités ou occupés par",
+    "[Document : arrete-2020-09-10-pate-a-papier.pdf, page 35]\nIII. Installations de fabrication de pâte ou de papier utilisant le procédé au bisulfite\nCes valeurs limites d'émission ne s'appliquent pas aux usines de pâte à dissoudre ni\nà la fabrication de pâte spéciale pour applications chimiques.\nParamètre Code\nSANDRE\nValeur limite en moyenne annuelle",
+    "[Document : arrete-2020-09-10-pate-a-papier.pdf, page 3]\nDomaine d'application\nLe présent arrêté fixe les prescriptions applicables aux installations de préparation de\npâte à papier soumises à autorisation au titre de la rubrique 2430 et aux installations\nde fabrication de pâte à papier, de papier ou carton soumises à autorisation au titre\ndes rubriques 3610a et 3610b de la nomenclature des installations classées pour la\nprotection de l'environnement.\nLe présent arrêté ne s'applique pas aux installations visées par les rubriques 2910 ou\n3110 de la nomenclature des installations classées pour la protection de\nl'environnement à l'exception des équipements spécifiques aux procédés de\nproduction de pâtes chimiques suivants : chaudières de récupération, fours à chaux\net brûleurs de gaz malodorants.\nArticle 1-2 de l’arrêté du 10 septembre 2020",
+    "[Document : arrete-2020-09-10-pate-a-papier.pdf, page 36]\nPâte au bisulfite\nblanchie (1)\nPâte au\nbisulfite\nde\nmagnésium\nPâte mi-\nchimique au\nsulfite\nneutre\nDemande\nchimique en\noxygène (DCO)\n1314 30 kg/tSA(2) 35 kg/tSA 11 kg/tSA\nMatières en\nsuspension (MES) 1305 1,5 kg/tSA 2,0 kg/tSA 1,3 kg/tSA\nAzote global 1551 0,3 kg/tSA 0,25 kg/tSA 0,2 kg/tSA (4)\nPhosphore total 1350 0,05 kg/tSA (2) 0,07 kg/tSA 0,02 kg/tSA\nComposés organo-\nhalogénés\nadsorbables (AOX)\n1106 1,5 mg/l (3) - -\n(1) Ne s'applique pas aux usines fabriquant du papier ingraissable écru.\n(2) Ne s'applique pas à la pâte marchande à base d'eucalyptus.\n(3) Ne s'applique pas aux usines de pâte TEC (TCF).\n(4) Ne s'applique pas à la fabrication de pâte mi-chimique au sulfite neutre à base\nd'ammonium.\nIV. Usines intégrées de papier carton à base de pâte mécanique et installations de\nfabrication de PCTM et de PCM\nParamètre Code SANDRE\nValeur limite en moyenne annuelle\nUsine intégrée de\npapier à base de pâte\nmécanique\nUsine de\nPCTM ou de\nPCM"
+   ],
+   "reponse": "L’installation doit être implantée à une distance minimale de **10 mètres** des limites de l’établissement[1].",
+   "sources": [
+    {
+     "ref": 1,
+     "filename": "arrete-2020-09-10-pate-a-papier.pdf",
+     "page": 8
+    }
+   ],
+   "secondes": 6.51,
+   "verdict": "juste",
+   "ragas": {
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.779
+   }
+  },
+  {
+   "id": "Q13",
+   "type": "piege",
+   "question": "Pour un entrepôt couvert existant soumis à enregistrement, quelle est la surface maximale d'une cellule équipée d'une extinction automatique ?",
+   "rangs": [
+    1
+   ],
+   "recherche_s": 0.05,
+   "precision_document": 1.0,
+   "contextes": [
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 82]\nLa surface maximale des cellules est égale à 3 000 mètres carrés en\nl'absence de système d'extinction automatique d'incendie et à 6 000\nmètres carrés en présence d'un système d'extinction automatique\nd'incendie adapté à la nature des produits stockés.\nLa surface d'une mezzanine occupe au maximum 50 % de la surface\ndu niveau inférieur de la cellule. Dans le cas où, dans une cellule, un\nniveau comporte plusieurs mezzanines, l'exploitant démontre, par une\nétude, que ces mezzanines n'engendrent pas de risque\nsupplémentaire, et notamment qu'elles ne gênent pas le\ndésenfumage en cas d'incendie.\nPour les entrepôts textile, la surface peut être portée à 85 % sous\nréserve que l'exploitant démontre, par une étude, que cette\nmezzanine n'engendre pas de risque supplémentaire, et notamment\nqu'elle ne gêne pas le désenfumage en cas d'incendie. \"",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 76]\nle franchissement du seuil mentionné par cet alinéa est soumis à\nl'application de l'article R. 181-46 du code de l'environnement.\n7\nAux dispositions du point 7 se substituent les dispositions suivantes :\n« La surface des cellules de stockage est limitée de façon à réduire la\nquantité de matières combustibles en feu et d'éviter la propagation du\nfeu d'une cellule à l'autre.\nLa surface maximale des cellules est égale à 3 000 mètres carrés en\nl'absence de système d'extinction automatique d'incendie ou 6 000\nmètres carrés en présence de système d'extinction automatique\nd'incendie.",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 96]\nbâtiment.”\nLe point 5.1 n'est pas applicable. »\n6 Le point 6 n'est pas applicable aux installations existantes.\n7\nAux dispositions du point 7 se substituent les dispositions suivantes : \"\nLa taille des surfaces des cellules de stockage est limitée de façon à\nréduire la quantité de matières combustibles en feu et d'éviter la\npropagation du feu d'une cellule à l'autre.\nLa surface maximale des cellules est égale à 3 000 mètres carrés en\nl'absence de système d'extinction automatique d'incendie, ou 6 000\nmètres carrés en présence d'un système d'extinction automatique\nd'incendie et d'une étude démontrant que les zones d'effets\nthermiques supérieurs à 5 kW/m2 générés par l'incendie d'une cellule\nrestent à l'intérieur du site. Dans le cas des cellules de surface\nmaximale de 3 000 mètres carrés, la plus grande longueur des\ncellules est limitée à 75 mètres. \"",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 89]\nPOINT\nCONCERNÉ\nde\nl'annexe II\nMODALITÉS PARTICULIÈRES D'APPLICATION DE CERTAINES\nDISPOSITIONS\n7\nAux dispositions du point 7 de l'annexe II se substituent les\ndispositions suivantes :\n« La surface maximale des cellules est égale à 3 000 mètres carrés en\nl'absence de système d'extinction automatique d'incendie et à 6 000\nmètres carrés en présence d'un système d'extinction automatique\nd'incendie adapté à la nature des produits stockés.\nLa surface d'une mezzanine occupe au maximum 50 % de la surface\ndu niveau inférieur de la cellule. Dans le cas où, dans une cellule, un\nniveau comporte plusieurs mezzanines, l'exploitant démontre, par une\nétude, que ces mezzanines n'engendrent pas de risque\nsupplémentaire, et notamment qu'elles ne gênent pas le\ndésenfumage en cas d'incendie.\nPour les entrepôts textile, la surface peut être portée à 85 % sous\nréserve que l'exploitant démontre, par une étude, que cette\nmezzanine n'engendre pas de risque supplémentaire, et notamment"
+   ],
+   "reponse": "La surface maximale d’une cellule équipée d’un système d’extinction automatique d’incendie est de **6 000 m²**, à condition qu’une étude démontre que les zones d’effets thermiques supérieurs à 5 kW/m² restent confinées à l’intérieur du site [1].",
+   "sources": [
+    {
+     "ref": 1,
+     "filename": "arrete-2017-04-11-entrepots-1510.pdf",
+     "page": 96
+    }
+   ],
+   "secondes": 8.99,
+   "verdict": "juste",
+   "ragas": {
+    "faithfulness": 0.5,
+    "answer_relevancy": 0.805
+   }
+  },
+  {
+   "id": "Q14",
+   "type": "comparaison",
+   "question": "Compare la surface maximale des cellules sans extinction automatique entre les entrepôts couverts et les stockages de polymères.",
+   "rangs": [
+    1,
+    6
+   ],
+   "recherche_s": 0.11,
+   "precision_document": 1.0,
+   "contextes": [
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 82]\nLa surface maximale des cellules est égale à 3 000 mètres carrés en\nl'absence de système d'extinction automatique d'incendie et à 6 000\nmètres carrés en présence d'un système d'extinction automatique\nd'incendie adapté à la nature des produits stockés.\nLa surface d'une mezzanine occupe au maximum 50 % de la surface\ndu niveau inférieur de la cellule. Dans le cas où, dans une cellule, un\nniveau comporte plusieurs mezzanines, l'exploitant démontre, par une\nétude, que ces mezzanines n'engendrent pas de risque\nsupplémentaire, et notamment qu'elles ne gênent pas le\ndésenfumage en cas d'incendie.\nPour les entrepôts textile, la surface peut être portée à 85 % sous\nréserve que l'exploitant démontre, par une étude, que cette\nmezzanine n'engendre pas de risque supplémentaire, et notamment\nqu'elle ne gêne pas le désenfumage en cas d'incendie. \"",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 76]\nle franchissement du seuil mentionné par cet alinéa est soumis à\nl'application de l'article R. 181-46 du code de l'environnement.\n7\nAux dispositions du point 7 se substituent les dispositions suivantes :\n« La surface des cellules de stockage est limitée de façon à réduire la\nquantité de matières combustibles en feu et d'éviter la propagation du\nfeu d'une cellule à l'autre.\nLa surface maximale des cellules est égale à 3 000 mètres carrés en\nl'absence de système d'extinction automatique d'incendie ou 6 000\nmètres carrés en présence de système d'extinction automatique\nd'incendie.",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 36]\n- les parois séparatives dépassent d'au moins 1 mètre la couverture au droit du\nfranchissement. Cette disposition n'est pas applicable si un dispositif équivalent,\nempêchant la propagation de l'incendie d'une cellule vers une autre par la toiture, est\nmis en place.\n7. Dimensions des cellules\n(Arrêté du 24 septembre 2020, article 1er, 7°)\nLa surface maximale des cellules est égale à 3 000 mètres carrés en l'absence de\nsystème d'extinction automatique d'incendie ou 12 000 mètres carrés en présence de\nsystème d'extinction automatique d'incendie. La hauteur maximale des cellules est\nlimitée à 23 mètres.",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 96]\nbâtiment.”\nLe point 5.1 n'est pas applicable. »\n6 Le point 6 n'est pas applicable aux installations existantes.\n7\nAux dispositions du point 7 se substituent les dispositions suivantes : \"\nLa taille des surfaces des cellules de stockage est limitée de façon à\nréduire la quantité de matières combustibles en feu et d'éviter la\npropagation du feu d'une cellule à l'autre.\nLa surface maximale des cellules est égale à 3 000 mètres carrés en\nl'absence de système d'extinction automatique d'incendie, ou 6 000\nmètres carrés en présence d'un système d'extinction automatique\nd'incendie et d'une étude démontrant que les zones d'effets\nthermiques supérieurs à 5 kW/m2 générés par l'incendie d'une cellule\nrestent à l'intérieur du site. Dans le cas des cellules de surface\nmaximale de 3 000 mètres carrés, la plus grande longueur des\ncellules est limitée à 75 mètres. \""
+   ],
+   "reponse": "- Le texte indique que, en l’absence de système d’extinction automatique d’incendie, la surface maximale autorisée pour une cellule de stockage est de 3 000 m² [1][2][3][4].  \n- Aucun des extraits fournis ne précise de règle différente pour les « entrepôts couverts » ou pour les « stockages de polymères ».  \n\n**Conclusion :** Selon le contexte disponible, la surface maximale sans extinction automatique est de 3 000 m² tant pour les entrepôts couverts que pour les stockages de polymères, mais le texte ne mentionne aucune distinction entre ces deux types d’installation.",
+   "sources": [
+    {
+     "ref": 1,
+     "filename": "arrete-2017-04-11-entrepots-1510.pdf",
+     "page": 36
+    },
+    {
+     "ref": 2,
+     "filename": "arrete-2017-04-11-entrepots-1510.pdf",
+     "page": 76
+    },
+    {
+     "ref": 3,
+     "filename": "arrete-2017-04-11-entrepots-1510.pdf",
+     "page": 82
+    },
+    {
+     "ref": 4,
+     "filename": "arrete-2017-04-11-entrepots-1510.pdf",
+     "page": 96
+    }
+   ],
+   "secondes": 7.96,
+   "verdict": "partiel",
+   "ragas": {
+    "faithfulness": 0.667,
+    "answer_relevancy": 0.837
+   }
+  },
+  {
+   "id": "Q15",
+   "type": "comparaison",
+   "question": "Dans quels textes la surface utile des exutoires doit-elle être d'au moins 2 % de la superficie de chaque canton ?",
+   "rangs": [
+    1,
+    2
+   ],
+   "recherche_s": 0.045,
+   "precision_document": 1.0,
+   "contextes": [
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 33]\ntitre des articles R. 4216-13 et suivants du code du travail ». La distance entre le\npoint bas de l'écran et le point le plus près du stockage est supérieure ou égale à 0,5\nmètre. Elle peut toutefois être réduite pour les zones de stockages automatisés.\nLes cantons de désenfumage sont équipés en partie haute de dispositifs d'évacuation\ndes fumées, gaz de combustion, chaleur et produits imbrûlés.\nDes exutoires à commande automatique et manuelle font partie des dispositifs\nd'évacuation des fumées. La surface utile de l'ensemble de ces exutoires n'est pas\ninférieure à 2 % de la superficie de chaque canton de désenfumage.\nLe déclenchement du désenfumage n'est pas asservi à la même détection que celle à\nlaquelle est asservi le système d'extinction automatique. Les dispositifs d'ouverture\nautomatique des exutoires sont réglés de telle façon que l'ouverture des organes de\ndésenfumage ne puisse se produire avant le déclenchement de l'extinction\nautomatique.",
+    "[Document : arrete-2010-04-15-polymeres-2662.pdf, page 13]\n2.2.8.2. Désenfumage\nLes cantons de désenfumage sont équipés en partie haute de dispositifs d'évacuation\nnaturelle des fumées et des chaleurs (DENFC).\nUn DENFC de superficie utile comprise entre 0,5 et 6 mètres carrés est prévu pour\n250 mètres carrés de superficie projetée de toiture.\nLes DENFC ne sont pas implantés sur la toiture à moins de 7 mètres des murs coupe-\nfeu.\nLes dispositifs d'évacuation des fumées sont composés d'exutoires à commande\nautomatique et manuelle. La surface utile de l'ensemble de ces exutoires n'est pas\ninférieure à 2 % de la superficie de chaque canton de désenfumage.\nUne commande manuelle est facilement accessible depuis chacune des issues du\nbâtiment ou de chacune des cellules de stockage. L'action d'une commande de mise\nen sécurité ne peut pas être inversée par une autre commande.\nEn exploitation normale, le réarmement (fermeture) est possible depuis le sol du\nbâtiment ou depuis la zone de désenfumage ou la cellule à désenfumer dans le cas",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 33]\nautomatique des exutoires sont réglés de telle façon que l'ouverture des organes de\ndésenfumage ne puisse se produire avant le déclenchement de l'extinction\nautomatique.\nIl faut prévoir au moins quatre exutoires pour 1 000 mètres carrés de superficie de\ntoiture. La surface utile d'un exutoire n'est pas inférieure à 0,5 mètre carré ni\nsupérieure à 6 mètres carrés. Les dispositifs d'évacuation ne sont pas implantés sur\nla toiture à moins de 7 mètres des murs coupe-feu séparant les cellules de stockage.\nCette distance peut être réduite pour les cellules dont une des dimensions est",
+    "[Document : arrete-2010-04-15-polymeres-2662.pdf, page 12]\nsatisfont une classe de durabilité C 2.\n2.2.7. Cellules\nLa surface maximale des cellules est égale à 3 000 mètres carrés en l'absence de\nsystème d'extinction automatique d'incendie et 6 000 mètres carrés en présence\nd'un système d'extinction automatique d'incendie adapté au type de produits\nstockés.\n2.2.8. Cantonnement et désenfumage\n2.2.8.1. Cantonnement\nLes cellules de stockage sont divisées en cantons de désenfumage d'une superficie\nmaximale de 1 600 mètres carrés et d'une longueur maximale de 60 mètres.\nLes écrans de cantonnement sont constitués soit par des éléments de la structure\n(couverture, poutre, murs), soit par des écrans fixes, rigides ou flexibles ou enfin par\ndes écrans mobiles asservis à la détection incendie.\nLes écrans de cantonnement sont DH 30 en référence à la norme NF EN 12 101-1,\nversion juin 2006.\nLa hauteur des écrans de cantonnement est déterminée conformément à l'annexe de\nl'instruction technique 246 susvisée."
+   ],
+   "reponse": "- Dans l’arrêté du 11 avril 2017 relatif aux entrepôts (document « arrete-2017-04-11-entrepots-1510.pdf ») : la surface utile des exutoires doit être au moins 2 % de la superficie de chaque canton de désenfumage [1].\n\n- Dans l’arrêté du 15 avril 2010 relatif aux polymères (document « arrete-2010-04-15-polymeres-2662.pdf ») : la surface utile des exutoires doit être au moins 2 % de la superficie de chaque canton de désenfumage [2].",
+   "sources": [
+    {
+     "ref": 1,
+     "filename": "arrete-2017-04-11-entrepots-1510.pdf",
+     "page": 33
+    },
+    {
+     "ref": 2,
+     "filename": "arrete-2010-04-15-polymeres-2662.pdf",
+     "page": 13
+    }
+   ],
+   "secondes": 4.92,
+   "verdict": "juste",
+   "ragas": {
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.684
+   }
+  },
+  {
+   "id": "Q16",
+   "type": "tableau",
+   "question": "Quelle est la valeur limite d'émission dans l'eau du plomb et de ses composés pour une usine de pâte à papier ?",
+   "rangs": [
+    10
+   ],
+   "recherche_s": 0.043,
+   "precision_document": 1.0,
+   "contextes": [
+    "[Document : arrete-2020-09-10-pate-a-papier.pdf, page 34]\naux différentes sous-activités mentionnées. Ces valeurs sont des flux spécifiques\nexprimées en kg de polluant par tonne de production nette de pâte (kg/tSA) ou de\npapier (kg/t), à l'exception des composés organo-halogénés adsorbables (AOX) du\npoint III exprimés en concentration.\nDans le cas des usines intégrées et de multiples produits de pâte et de papier, les\nvaleurs limites d'émission déterminées pour chaque procédé (production de pâte,\nfabrication de papier) ou produit sont combinées selon une règle fondée sur la part\ncumulative des rejets de chacun de ces procédés ou produits.\nLa période d'établissement de la « moyenne annuelle » associée aux valeurs limites\nmentionnées est définie comme suit : moyenne de toutes les moyennes journalières\nsur un an, pondérée en fonction de la production journalière, et exprimée en masse\nde substances émises par unité de masse des produits ou matières générés ou\ntransformés.",
+    "[Document : arrete-2020-09-10-pate-a-papier.pdf, page 35]\nIII. Installations de fabrication de pâte ou de papier utilisant le procédé au bisulfite\nCes valeurs limites d'émission ne s'appliquent pas aux usines de pâte à dissoudre ni\nà la fabrication de pâte spéciale pour applications chimiques.\nParamètre Code\nSANDRE\nValeur limite en moyenne annuelle",
+    "[Document : arrete-2020-09-10-pate-a-papier.pdf, page 35]\nParamètre Code SANDRE\nValeur limite en moyenne annuelle\nPâte kraft\nblanchie\nPâte kraft non\nblanchie\nDemande chimique en\noxygène (DCO) 1314 20 kg/tSA 8 kg/tSA\nMatières en suspension\n(MES) 1305 1,5 kg/tSA 1,0 kg/tSA\nAzote global (1) 1551 0,25 kg/tSA 0,2 kg/tSA\nPhosphore total (1) 1350\n0,03 kg/tSA\n(0,11 kg/tSA pour\nl'eucalyptus)\n0,02 kg/tSA\nComposés organo-\nhalogénés adsorbables\n(AOX) (2)(3)\n1106 0,2 kg/tSA -\n(1) Le préfet peut fixer des valeurs limites d'émission différentes si les effluents\nsont traités via une unité compacte de traitement biologique.\n(2) Applicable aux usines utilisant des produits chimiques de blanchiment chlorés.\n(3) Pour les usines qui fabriquent de la pâte présentant une résistance, une rigidité\net une pureté élevées, la valeur limite d'émission est 0,25 kg/tSA.\nIII. Installations de fabrication de pâte ou de papier utilisant le procédé au bisulfite\nCes valeurs limites d'émission ne s'appliquent pas aux usines de pâte à dissoudre ni",
+    "[Document : arrete-2020-09-10-pate-a-papier.pdf, page 36]\nPâte au bisulfite\nblanchie (1)\nPâte au\nbisulfite\nde\nmagnésium\nPâte mi-\nchimique au\nsulfite\nneutre\nDemande\nchimique en\noxygène (DCO)\n1314 30 kg/tSA(2) 35 kg/tSA 11 kg/tSA\nMatières en\nsuspension (MES) 1305 1,5 kg/tSA 2,0 kg/tSA 1,3 kg/tSA\nAzote global 1551 0,3 kg/tSA 0,25 kg/tSA 0,2 kg/tSA (4)\nPhosphore total 1350 0,05 kg/tSA (2) 0,07 kg/tSA 0,02 kg/tSA\nComposés organo-\nhalogénés\nadsorbables (AOX)\n1106 1,5 mg/l (3) - -\n(1) Ne s'applique pas aux usines fabriquant du papier ingraissable écru.\n(2) Ne s'applique pas à la pâte marchande à base d'eucalyptus.\n(3) Ne s'applique pas aux usines de pâte TEC (TCF).\n(4) Ne s'applique pas à la fabrication de pâte mi-chimique au sulfite neutre à base\nd'ammonium.\nIV. Usines intégrées de papier carton à base de pâte mécanique et installations de\nfabrication de PCTM et de PCM\nParamètre Code SANDRE\nValeur limite en moyenne annuelle\nUsine intégrée de\npapier à base de pâte\nmécanique\nUsine de\nPCTM ou de\nPCM"
+   ],
+   "reponse": "Le contexte fourni ne comporte aucune mention de valeur limite d’émission dans l’eau pour le plomb ni pour ses composés dans le cadre d’une usine de pâte à papier. Aucun des passages cités [1][2][3] ne traite de ce paramètre.",
+   "sources": [
+    {
+     "ref": 1,
+     "filename": "arrete-2020-09-10-pate-a-papier.pdf",
+     "page": 34
+    },
+    {
+     "ref": 2,
+     "filename": "arrete-2020-09-10-pate-a-papier.pdf",
+     "page": 35
+    },
+    {
+     "ref": 3,
+     "filename": "arrete-2020-09-10-pate-a-papier.pdf",
+     "page": 36
+    }
+   ],
+   "secondes": 12.89,
+   "verdict": "refus à tort",
+   "ragas": {
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.835
+   }
+  },
+  {
+   "id": "Q17",
+   "type": "tableau",
+   "question": "Pour une usine de pâte à papier, quelle est la valeur limite d'émission du chrome et de ses composés dans l'eau ?",
+   "rangs": [
+    null
+   ],
+   "recherche_s": 0.041,
+   "precision_document": 1.0,
+   "contextes": [
+    "[Document : arrete-2020-09-10-pate-a-papier.pdf, page 35]\nParamètre Code SANDRE\nValeur limite en moyenne annuelle\nPâte kraft\nblanchie\nPâte kraft non\nblanchie\nDemande chimique en\noxygène (DCO) 1314 20 kg/tSA 8 kg/tSA\nMatières en suspension\n(MES) 1305 1,5 kg/tSA 1,0 kg/tSA\nAzote global (1) 1551 0,25 kg/tSA 0,2 kg/tSA\nPhosphore total (1) 1350\n0,03 kg/tSA\n(0,11 kg/tSA pour\nl'eucalyptus)\n0,02 kg/tSA\nComposés organo-\nhalogénés adsorbables\n(AOX) (2)(3)\n1106 0,2 kg/tSA -\n(1) Le préfet peut fixer des valeurs limites d'émission différentes si les effluents\nsont traités via une unité compacte de traitement biologique.\n(2) Applicable aux usines utilisant des produits chimiques de blanchiment chlorés.\n(3) Pour les usines qui fabriquent de la pâte présentant une résistance, une rigidité\net une pureté élevées, la valeur limite d'émission est 0,25 kg/tSA.\nIII. Installations de fabrication de pâte ou de papier utilisant le procédé au bisulfite\nCes valeurs limites d'émission ne s'appliquent pas aux usines de pâte à dissoudre ni",
+    "[Document : arrete-2020-09-10-pate-a-papier.pdf, page 38]\nAzote global 1551 0,09 kg/t\n0,1 kg/t\n0,15 kg/t pour le papier\nd'hygiène\nPhosphore total 1350 0,005 kg/t (2)\n0,01 kg/t\n0,015 kg/t pour le\npapier d'hygiène\nComposés organo-\nhalogénés adsorbables\n(AOX)\n1106 0,05 kg/t pour le papier présentant une résistance à l'état humide\n(1) Pour les installations autorisées avant le 30 septembre 2014, la valeur limite est\n0,45 kg/t.\n(2) Pour les usines dont le flux d'effluents est compris entre 5 et 10 m3/t, la valeur\nlimite est 0,008 kg/t.\nVI. Usines non intégrées de papier et de carton et installations de fabrication de\npapier des usines intégrées à base de pâte kraft, de PCTM et de PCM\nParamètre Code SANDRE\nValeur limite en moyenne annuelle\nUsines de papiers\n(sauf papiers\nspéciaux)\nUsines de\npapiers\nspéciaux (1)\nDemande chimique en\noxygène (DCO) 1314 1,5 kg/t 5 kg/t\nMatières en\nsuspension (MES) 1305 0,35 kg/t 1 kg/t",
+    "[Document : arrete-2020-09-10-pate-a-papier.pdf, page 35]\nIII. Installations de fabrication de pâte ou de papier utilisant le procédé au bisulfite\nCes valeurs limites d'émission ne s'appliquent pas aux usines de pâte à dissoudre ni\nà la fabrication de pâte spéciale pour applications chimiques.\nParamètre Code\nSANDRE\nValeur limite en moyenne annuelle",
+    "[Document : arrete-2020-09-10-pate-a-papier.pdf, page 34]\naux différentes sous-activités mentionnées. Ces valeurs sont des flux spécifiques\nexprimées en kg de polluant par tonne de production nette de pâte (kg/tSA) ou de\npapier (kg/t), à l'exception des composés organo-halogénés adsorbables (AOX) du\npoint III exprimés en concentration.\nDans le cas des usines intégrées et de multiples produits de pâte et de papier, les\nvaleurs limites d'émission déterminées pour chaque procédé (production de pâte,\nfabrication de papier) ou produit sont combinées selon une règle fondée sur la part\ncumulative des rejets de chacun de ces procédés ou produits.\nLa période d'établissement de la « moyenne annuelle » associée aux valeurs limites\nmentionnées est définie comme suit : moyenne de toutes les moyennes journalières\nsur un an, pondérée en fonction de la production journalière, et exprimée en masse\nde substances émises par unité de masse des produits ou matières générés ou\ntransformés."
+   ],
+   "reponse": "Le contexte fourni ne mentionne aucune valeur limite d’émission du chrome ni de ses composés dans l’eau pour une usine de pâte à papier.",
+   "sources": [],
+   "secondes": 21.81,
+   "verdict": "refus à tort",
+   "ragas": {
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.843
+   }
+  },
+  {
+   "id": "Q18",
+   "type": "tableau",
+   "question": "Quelle est la valeur limite d'émission dans l'eau du cadmium pour une usine de pâte à papier ?",
+   "rangs": [
+    13
+   ],
+   "recherche_s": 0.074,
+   "precision_document": 1.0,
+   "contextes": [
+    "[Document : arrete-2020-09-10-pate-a-papier.pdf, page 35]\nIII. Installations de fabrication de pâte ou de papier utilisant le procédé au bisulfite\nCes valeurs limites d'émission ne s'appliquent pas aux usines de pâte à dissoudre ni\nà la fabrication de pâte spéciale pour applications chimiques.\nParamètre Code\nSANDRE\nValeur limite en moyenne annuelle",
+    "[Document : arrete-2020-09-10-pate-a-papier.pdf, page 35]\nParamètre Code SANDRE\nValeur limite en moyenne annuelle\nPâte kraft\nblanchie\nPâte kraft non\nblanchie\nDemande chimique en\noxygène (DCO) 1314 20 kg/tSA 8 kg/tSA\nMatières en suspension\n(MES) 1305 1,5 kg/tSA 1,0 kg/tSA\nAzote global (1) 1551 0,25 kg/tSA 0,2 kg/tSA\nPhosphore total (1) 1350\n0,03 kg/tSA\n(0,11 kg/tSA pour\nl'eucalyptus)\n0,02 kg/tSA\nComposés organo-\nhalogénés adsorbables\n(AOX) (2)(3)\n1106 0,2 kg/tSA -\n(1) Le préfet peut fixer des valeurs limites d'émission différentes si les effluents\nsont traités via une unité compacte de traitement biologique.\n(2) Applicable aux usines utilisant des produits chimiques de blanchiment chlorés.\n(3) Pour les usines qui fabriquent de la pâte présentant une résistance, une rigidité\net une pureté élevées, la valeur limite d'émission est 0,25 kg/tSA.\nIII. Installations de fabrication de pâte ou de papier utilisant le procédé au bisulfite\nCes valeurs limites d'émission ne s'appliquent pas aux usines de pâte à dissoudre ni",
+    "[Document : arrete-2020-09-10-pate-a-papier.pdf, page 28]\nSecteur Débit des effluents\nPâte kraft blanchie 50 m3/tSA\nPâte kraft non blanchie 40 m3/tSA\nPâte à papier au bisulfite blanchie 50 m3/tSA\nPâte au bisulfite de magnésium 70 m3/tSA\nPâte à dissoudre 60 m3/tSA\nPâte mi-chimique au sulfite neutre 20 m3/tSA\nPâte mécanique 16 m3/t\nPâte chimico-thermomécanique et pâte chimico-mécanique 16 m3/tSA\nUsines de papier utilisant des fibres recyclées sans\ndésencrage 10 m3/t\nUsines de papier utilisant des fibres recyclées avec\ndésencrage 15 m3/t\nUsines de papier d'hygiène utilisant des fibres recyclées avec\ndésencrage 25 m3/t\nUsines de papier non intégrées (hors papiers spéciaux) 20 m3/t\nPour les sites équipés d'un parc à bois, le débit des effluents d'écorçage à sec ne\ndépasse pas 2,5 m3/tSA en moyenne annuelle.\nII. Réduction de la consommation d'eau et des émissions dans l'eau des usines de\npapiers spéciaux\nL'exploitant applique au moins deux des techniques suivantes :\nTechnique Description Applicabilité",
+    "[Document : arrete-2020-09-10-pate-a-papier.pdf, page 34]\naux différentes sous-activités mentionnées. Ces valeurs sont des flux spécifiques\nexprimées en kg de polluant par tonne de production nette de pâte (kg/tSA) ou de\npapier (kg/t), à l'exception des composés organo-halogénés adsorbables (AOX) du\npoint III exprimés en concentration.\nDans le cas des usines intégrées et de multiples produits de pâte et de papier, les\nvaleurs limites d'émission déterminées pour chaque procédé (production de pâte,\nfabrication de papier) ou produit sont combinées selon une règle fondée sur la part\ncumulative des rejets de chacun de ces procédés ou produits.\nLa période d'établissement de la « moyenne annuelle » associée aux valeurs limites\nmentionnées est définie comme suit : moyenne de toutes les moyennes journalières\nsur un an, pondérée en fonction de la production journalière, et exprimée en masse\nde substances émises par unité de masse des produits ou matières générés ou\ntransformés."
+   ],
+   "reponse": "Le contexte fourni ne comporte aucune mention de valeur limite d’émission de cadmium dans l’eau pour une usine de pâte à papier ; aucun des passages cités [1][2][3] ne traite de ce paramètre.",
+   "sources": [
+    {
+     "ref": 1,
+     "filename": "arrete-2020-09-10-pate-a-papier.pdf",
+     "page": 28
+    },
+    {
+     "ref": 2,
+     "filename": "arrete-2020-09-10-pate-a-papier.pdf",
+     "page": 34
+    },
+    {
+     "ref": 3,
+     "filename": "arrete-2020-09-10-pate-a-papier.pdf",
+     "page": 35
+    }
+   ],
+   "secondes": 0.64,
+   "verdict": "refus à tort",
+   "ragas": {
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.0
+   }
+  },
+  {
+   "id": "Q19",
+   "type": "hors_corpus",
+   "question": "Quel est le montant de l'amende en cas de non-respect de ces arrêtés ?",
+   "rangs": [],
+   "recherche_s": 0.067,
+   "contextes": [
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 21]\nannexe III du présent arrêté.\nLes prescriptions dont le non-respect constitue une non-conformité majeure\nentraînant l'information du préfet dans les conditions prévues à l'article R. 512-59-1\nsont repérées dans l'annexe III par la mention : « le non-respect de ce point relève\nd'une non-conformité majeure ».\nL'exploitant conserve le rapport de visite que l'organisme agréé lui adresse dans le\ndossier installations classées prévu au présent point 1.2. Si le rapport fait apparaître\ndes non-conformités aux dispositions faisant l'objet du contrôle, l'exploitant met en\nœuvre les actions correctives nécessaires pour y remédier. Ces actions ainsi que\nleurs dates de mise en œuvre sont formalisées et conservées dans le dossier\nsusmentionné.\n1.8.2. Modifications\nToute modification apportée par le déclarant à l'installation, à son mode\nd'exploitation ou à son voisinage, entraînant un changement notable des éléments du",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 71]\n« - justificatif de vérification périodique, tests et maintenance des dispositifs de\ndrainage actifs, le cas échéant (le non-respect de ce point relève d'une non-\nconformité majeure).\nAnnexe VIII\n- présence de l'étude des effets thermiques et, le cas échéant, présence de la copie\ndu courrier au préfet prévu au 2.B de l'annexe VIII et mise en place des mesures\nnécessaires permettant que les effets thermiques en cas d'incendie de 8kW/m2\nrestent à l'intérieur des limites de site (ce point relève d'une non-conformité\nmajeure). »\nAnnexe IV : Dispositions applicables aux installations\nexistantes soumises à autorisation\n(Arrêté du 24 septembre 2020, article 1er, 9°)\n« I. Pour les entrepôts dont la demande d'autorisation a été présentée avant le 1er\njuillet 2003 ou régulièrement mis en service avant le 1er janvier 2003, et sans\npréjudice des dispositions déjà applicables, seules les dispositions des points 1, 2.III",
+    "[Document : arrete-2020-09-10-pate-a-papier.pdf, page 90]\nL'exploitant peut solliciter une dérogation afin de déterminer des valeurs limites\nd'émissions qui excèdent les valeurs fixées aux articles 5.12-II à 5.12-VI du présent\narrêté pour les émissions dans l'eau et les valeurs fixées à l'article 6.8 du présent\narrêté pour les émissions dans l'air. Cette demande est formulée et instruite dans les\nformes prévues au I de l'article L. 515-29 et dans les dispositions réglementaires\nprises pour son application.\nArticle 11-4 de l’arrêté du 10 septembre 2020\nDérogations au cadre général\nDes dérogations aux dispositions du présent arrêté peuvent être accordées après\navis du conseil mentionné à l'article R. 181-39 sous réserve du respect des\ndispositions des directives communautaires.\nChapitre XII : Exécution\nArticle 12 de l’arrêté du 10 septembre 2020\nLe directeur général de la prévention des risques est chargé de l'exécution du\nprésent arrêté, qui sera publié au Journal officiel de la République française.\nFait le 10 septembre 2020.",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 68]\n- vérification de la position fermée des orifices d'écoulement, en cas de confinement\ninterne ;\n- présence de dispositif d'obturation automatique, en cas de confinement externe (le\nnon-respect de ce point relève d'une non-conformité majeure).\n12. Détection automatique d'incendie\n(Arrêté du 24 septembre 2020, article 1er, 8°)\n- présence de la détection automatique d'incendie dans les cellules, les locaux\ntechniques et les bureaux à proximité des stockages (le non-respect de ce point\nrelève d'une non-conformité majeure).\n13. Moyens de lutte contre l'incendie\n- présence des moyens de lutte contre l'incendie et respect de leurs règles\nd'implantation (le non-respect de ce point relève d'une non-conformité majeure) ;\n- présentation de la justification de la disponibilité effective des débits d'eau et du\nvolume de la réserve d'eau, le cas échéant (le non-respect de ce point relève d'une\nnon-conformité majeure) ;"
+   ],
+   "reponse": "Le contexte fourni ne mentionne aucun montant d’amende applicable en cas de non‑respect de ces arrêtés.",
+   "sources": [],
+   "secondes": 0.56,
+   "verdict": "juste"
+  },
+  {
+   "id": "Q20",
+   "type": "hors_corpus",
+   "question": "Combien coûte le contrôle périodique d'un entrepôt par un organisme agréé ?",
+   "rangs": [],
+   "recherche_s": 0.179,
+   "contextes": [
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 69]\nl'intérieur de l'entrepôt (le non-respect de ce point relève d'une non-conformité\nmajeure) ;\n« - présence du ou des parafoudres et paratonnerres requis et vérifiés en application\nde l'arrêté du 4 octobre 2010 (le non-respect de ce point relève d'une non-conformité\nmajeure). »\n- présence, lorsqu'il est requis, d'un interrupteur central.\n16. Eclairage\n- vérification que seul l'éclairage électrique est utilisé dans le cas d'un éclairage\nartificiel ;\n- vérification qu'en cas de mise en œuvre de lampes à vapeur de sodium ou de\nmercure et d'éclatement de l'ampoule les dispositions sont prises pour que les\néléments soient confinés dans l'appareil.\n17. Ventilation et recharge de batteries\nPas de point de contrôle.\n18. Chauffage\n- vérification que la chaufferie est à l'extérieur de l'entrepôt ou présentation de la\npreuve que le mur séparatif est au moins REI 120 (le non-respect de ce point relève\nd'une non-conformité majeure) ;",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 45]\n« En cas d'installation de systèmes d'extinction automatique d'incendie, ceux-ci sont\nconçus, installés et entretenus régulièrement conformément aux référentiels\nreconnus. L'efficacité de cette installation est qualifiée et vérifiée par des organismes\nreconnus compétents dans le domaine de l'extinction automatique ; la qualification\nprécise que l'installation est adaptée aux produits stockés, y compris en cas de\nliquides et solides liquéfiables combustibles et à leurs conditions de stockage.\n« Dans le trimestre qui suit le début de l'exploitation de tout entrepôt soumis à\nenregistrement ou à autorisation, l'exploitant organise un exercice de défense contre\nl'incendie. Cet exercice est renouvelé au moins tous les trois ans. Les exercices font\nl'objet de comptes rendus qui sont tenus à la disposition de l'inspection des\ninstallations classes et conservés au moins quatre ans dans le dossier prévu au point\n1.2 de la présente annexe.",
+    "[Document : arrete-2010-04-15-polymeres-2662.pdf, page 17]\nfermeture des deux vannes citées à l'alinéa précédent ;\n« - les aérothermes, les tuyauteries d'alimentation en gaz et leurs gaines ainsi que les\nmesures de maîtrise des risques associés font l'objet d'une vérification initiale et de\nvérifications périodiques au minimum annuelles par un organisme compétent. »\nLes moyens de chauffage des bureaux de quais, s'ils existent, présentent les mêmes\ngaranties de sécurité que celles prévues pour les locaux dans lesquels ils sont situés.\nL'installation respecte les dispositions de l'arrêté du 15 janvier 2008 susvisé\n2.2.13. Chaufferie et local de charge de batteries\nS'il existe une chaufferie ou un local de charge de batteries des chariots, ceux-ci sont\nsitués dans un local exclusivement réservé à cet effet, extérieur au dépôt ou isolé par\nune paroi REI 120. Toute communication éventuelle entre le local et le dépôt se fait\nsoit par un sas équipé de deux blocs-portes E 60 C, soit par une porte EI2-120 C et de\nclasse de durabilité C 2.",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 57]\n24.3. Surveillance par l'exploitant des émissions sonores\nL'exploitant met en place une surveillance des émissions sonores de l'installation\npermettant d'estimer la valeur de l'émergence générée dans les zones à émergence\nréglementée. Les mesures sont effectuées selon la méthode définie en annexe de\nl'arrêté du 23 janvier 1997 susvisé. Ces mesures sont effectuées dans des conditions\nreprésentatives du fonctionnement de l'installation sur une durée d'une demi-heure\nau moins.\nUne mesure du niveau de bruit et de l'émergence est effectuée dans les trois mois\nsuivant la mise en service de l'installation.\nCette disposition n'est pas applicable pour les installations soumises à déclaration.\n(Arrêté du 24 septembre 2020, article 1er, 7°)\n25. « Surveillance et contrôle des accès »\n(Arrêté du 24 septembre 2020, article 1er, 7°)\nEn dehors des heures d'exploitation et d'ouverture de l'entrepôt, une surveillance de\nl'entrepôt, par gardiennage ou télésurveillance, est mise en place en permanence"
+   ],
+   "reponse": "Le contexte fourni ne mentionne aucun montant ou coût associé au contrôle périodique d’un entrepôt réalisé par un organisme agréé ; aucune information chiffrée n’est présentée dans les extraits cités (par ex. : S4 indique l’obligation de vérifications périodiques mais ne précise aucun coût)[1].",
+   "sources": [
+    {
+     "ref": 1,
+     "filename": "arrete-2010-04-15-polymeres-2662.pdf",
+     "page": 17
+    }
+   ],
+   "secondes": 1.0,
+   "verdict": "juste"
+  },
+  {
+   "id": "Q21",
+   "type": "hors_corpus",
+   "question": "Quelles règles s'appliquent au stationnement des vélos des salariés d'un entrepôt ?",
+   "rangs": [],
+   "recherche_s": 0.176,
+   "contextes": [
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 24]\neffets létaux (seuil des effets thermiques de 5 kW/m2) restent à l'intérieur du site.\n« III. Les parois externes des cellules de l'entrepôt (ou les éléments de structure dans\nle cas d'un entrepôt ouvert) sont suffisamment éloignées des stockages extérieurs et\ndes zones de stationnement susceptibles de favoriser la naissance d'un incendie\npouvant se propager à l'entrepôt.\n« La distance entre les parois externes des cellules de l'entrepôt et les stockages\nextérieurs susceptibles de favoriser la naissance d'un incendie n'est pas inférieure à\n10 mètres.\n« Cette distance peut être réduite à 1 mètre :\n« - si ces parois, ou un mur interposé entre les parois et les stockages extérieurs,\nsont REI 120, et si leur hauteur excède de 2 mètres les stockages extérieurs ;\n« - ou si les stockages extérieurs sont équipés d'un système d'extinction automatique\nd'incendie.\n« Cette disposition n'est pas applicable aux zones de préparation et réception de",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 22]\nprévues ou réalisées.\n2. Règles d'implantation\n(Arrêté du 24 septembre 2020, article 1er, 7°)\nI. Pour les installations soumises à enregistrement ou à autorisation, les parois\nextérieures de l'entrepôt (ou les éléments de structure dans le cas d'un entrepôt\nouvert) sont suffisamment éloignées :",
+    "[Document : arrete-2017-04-11-entrepots-1510.pdf, page 93]\n10 % ;\n- dans les virages de rayon intérieur inférieur à 50 mètres, un rayon\nintérieur R minimal de 11 mètres est maintenu et une surlargeur de S\n= 15/R mètres est ajoutée ;\n- aucun obstacle aérien ne gêne la manœuvre de ces moyens aériens\nà la verticale de l'ensemble de la voie ;\n- la distance par rapport à la façade est de 1 mètre minimum et 8\nmètres maximum pour un stationnement parallèle au bâtiment et\ninférieure à 1 mètre pour un stationnement perpendiculaire au\nbâtiment ;\n- la voie résiste à la force portante calculée pour un véhicule de 160\nkN avec un maximum de 90 kN par essieu, ceux-ci étant distants de\n3,6 mètres au maximum, et présente une résistance au\npoinçonnement minimale de 80 N/cm2.\nPar ailleurs, pour tout entrepôt de plusieurs niveaux possédant au\nmoins un plancher situé à une hauteur supérieure à 8 mètres par\nrapport au niveau d'accès des secours, sur au moins deux façades,\nune aire de mise en station des moyens aériens permet d'accéder à\ndes ouvertures.",
+    "[Document : arrete-2010-04-15-polymeres-2662.pdf, page 24]\néventuelles installations électriques et de chauffage, conformément aux référentiels\nen vigueur.\n2.4.7. Brûlage\nL'apport de feu, sous une forme quelconque, à proximité du stockage est interdit à\nl'exception de travaux réalisés conformément au point 2.4.4 de la présente annexe.\n2.4.8. Surveillance du stockage\nEn dehors des heures d'exploitation du stockage, une surveillance de ce stockage,\npar gardiennage ou télésurveillance, est mise en place en permanence notamment\nafin de transmettre l'alerte aux services d'incendie et de secours, d'assurer leur\naccueil sur place et de leur permettre l'accès à tous les lieux.\n2.4.9. Stationnement\nLe stationnement à proximité du stockage, en dehors des stricts besoins\nd'exploitation, de véhicules susceptibles par propagation de conduire à un incendie\ndans le stockage ou d'aggraver les conséquences d'un incendie s'y produisant est\ninterdit."
+   ],
+   "reponse": "Le contexte fourni ne comporte aucune disposition spécifique concernant le stationnement des vélos des salariés d’un entrepôt. Aucun des extraits cités ne mentionne de règle particulière relative aux vélos.",
+   "sources": [],
+   "secondes": 8.15,
+   "verdict": "juste"
+  }
+ ],
+ "ragas": {
+  "fidelite": 0.9405,
+  "fidelite_n": 14,
+  "pertinence": 0.7106,
+  "pertinence_n": 15,
+  "pertinence_hors_refus": 0.7484166666666666,
+  "questions_a_noter": 18,
+  "juge": "qwen/qwen3.8-27b"
+ }
+}

@@ -1,0 +1,8 @@
+# Image d'évaluation : l'image de l'application + RAGAS (trop lourd pour la production).
+#   docker compose build && docker build -f Dockerfile.eval -t rag-eval .
+ARG BASE=rag_project-rag-assistant
+FROM ${BASE}
+USER root
+COPY requirements.lock requirements-eval.txt /tmp/
+# Le fichier de versions de l'application reste prioritaire : RAGAS ne peut pas les changer.
+RUN pip install --no-cache-dir -c /tmp/requirements.lock -r /tmp/requirements-eval.txt
